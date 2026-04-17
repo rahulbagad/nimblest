@@ -1,0 +1,1 @@
+export { GoldenAnniversary } from "./GoldenAnniversary"

@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  name      String?
+  email     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  weddings Wedding[]
+  payments Payment[]
+
+  @@index([phone])
+}
+
+model Wedding {
+  id             String   @id @default(cuid())
+  userId         String
+  slug           String   @unique
+  templateId     String
+  templateData   String   @default("{}")
+  brideName      String
+  groomName      String
+  tagline        String?
+  couplePhotoUrl String?
+  storyText      String?
+  status         String   @default("DRAFT")
+  planType       String   @default("BASIC")
+  publishedAt    DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events    Event[]
+  photos    Photo[]
+  guests    Guest[]
+  payments  Payment[]
+  analytics Analytics[]
+
+  @@index([userId])
+  @@index([slug])
+}
+
+model Event {
+  id           String   @id @default(cuid())
+  weddingId    String
+  name         String
+  eventDate    DateTime
+  eventTime    String
+  venueName    String
+  venueAddress String
+  mapsLink     String?
+  description  String?
+  dressCode    String?
+  sortOrder    Int      @default(0)
+
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+
+  @@index([weddingId])
+}
+
+model Photo {
+  id        String  @id @default(cuid())
+  weddingId String
+  url       String
+  caption   String?
+  sortOrder Int     @default(0)
+
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+
+  @@index([weddingId])
+}
+
+model Guest {
+  id          String    @id @default(cuid())
+  weddingId   String
+  name        String
+  phone       String?
+  status      String    @default("PENDING")
+  guestCount  Int       @default(1)
+  dietPref    String?
+  message     String?
+  events      String?
+  respondedAt DateTime?
+
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+
+  @@index([weddingId])
+}
+
+model Payment {
+  id                 String   @id @default(cuid())
+  userId             String
+  weddingId          String
+  razorpayOrderId    String?
+  razorpayPaymentId  String?
+  amount             Int
+  status             String   @default("CREATED")
+  planType           String
+  createdAt          DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([weddingId])
+}
+
+model Analytics {
+  id        String   @id @default(cuid())
+  weddingId String
+  eventType String
+  referrer  String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+
+  @@index([weddingId])
+}

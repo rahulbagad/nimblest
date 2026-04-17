@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam &amp; Sofia — Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#f5f0e8;font-family:'Cormorant Garamond',Georgia,serif;color:#4a1515;overflow-x:hidden}
+
+#animCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:9000;pointer-events:none;transition:opacity 0.7s ease}
+#animCanvas.fade-out{opacity:0}
+
+.hero{position:relative;width:100%;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f5f0e8}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 48% 75% at 50% 44%,#fdfaf5 0%,#f7f2ea 40%,#ede5d5 75%,#d8ccb5 100%);z-index:0}
+.hero-curtain{position:absolute;top:0;width:33%;height:100%;z-index:2;opacity:0;transition:opacity 0.8s ease}
+.hero-curtain.show{opacity:1}
+.hero-curtain-left{left:0}
+.hero-curtain-right{right:0}
+.hero-center{position:relative;z-index:3;text-align:center;width:38%;min-width:280px;opacity:0}
+.hero-center.show{animation:fadeSlide 1s ease both}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.invited-lbl{font-family:'Cinzel',serif;font-size:clamp(7px,.72vw,9.5px);letter-spacing:.38em;color:rgba(74,21,21,.62);text-transform:uppercase;display:block;margin-bottom:clamp(18px,2.8vh,32px)}
+.names-block{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(52px,8.5vw,118px);color:#5c1a1a;line-height:.95}
+.names-amp{font-size:.52em;display:block;margin:.12em 0;color:#7a2a2a;line-height:1.4}
+.tagline{font-family:'Cinzel',serif;font-size:clamp(6.5px,.68vw,8.5px);letter-spacing:.22em;color:rgba(74,21,21,.55);text-transform:uppercase;margin-top:clamp(20px,3.5vh,40px);line-height:2;max-width:400px;margin-left:auto;margin-right:auto}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;text-align:center;opacity:0}
+.scroll-cue.show{animation:fadeSlide .8s ease .5s both}
+.scroll-cue span{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.5em;color:#7a2a2a;text-transform:uppercase;display:block;margin-bottom:7px}
+.scroll-arrow{width:14px;height:18px;margin:0 auto;animation:arrowBounce 2s ease-in-out infinite}
+@keyframes arrowBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* Shared sections */
+.sec{padding:clamp(60px,9vw,110px) clamp(24px,5vw,60px);max-width:760px;margin:0 auto;text-align:center}
+.sec-lbl{font-family:'Cinzel',serif;font-size:clamp(8px,.85vw,10px);letter-spacing:.5em;color:#7a2a2a;text-transform:uppercase;display:block;margin-bottom:8px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(34px,5.5vw,66px);color:#5c1a1a;line-height:1.08;margin-bottom:20px}
+.sec-title.up{font-style:normal;font-weight:400}
+.body-p{font-size:clamp(14px,1.55vw,17px);line-height:1.9;color:#5c1a1a;font-weight:300;max-width:540px;margin:0 auto}
+.divider{width:60px;height:1px;background:linear-gradient(to right,transparent,#8b2020,transparent);margin:16px auto}
+
+/* Scratch */
+.scratch-lbl{font-family:'Cinzel',serif;font-size:clamp(8px,.82vw,10px);letter-spacing:.42em;color:#7a2a2a;text-transform:uppercase;display:block;margin-bottom:28px}
+.scratch-row{display:flex;justify-content:center;gap:clamp(14px,3vw,32px);flex-wrap:wrap;margin:0 0 28px}
+.scratch-wrap{position:relative;width:clamp(96px,12vw,128px);height:clamp(96px,12vw,128px);border-radius:50%;background:#f5f0e8;border:1px solid rgba(90,20,20,.13);overflow:hidden;cursor:crosshair;user-select:none}
+.scratch-hidden{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,3.8vw,40px);color:#5c1a1a;pointer-events:none}
+.scratch-cvs{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;cursor:crosshair}
+.married-p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,2.8vw,28px);color:#5c1a1a}
+
+/* Countdown */
+.cd-row{display:flex;justify-content:center;gap:clamp(10px,2vw,18px);flex-wrap:wrap;margin:22px 0 14px}
+.cd-box{border:1px solid rgba(92,26,26,.55);border-radius:3px;padding:clamp(14px,2.2vw,22px) clamp(16px,2.8vw,28px);min-width:clamp(70px,10vw,108px);display:flex;flex-direction:column;align-items:center;gap:5px}
+.cd-num{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,58px);color:#5c1a1a;line-height:1}
+.cd-lbl{font-family:'Cinzel',serif;font-size:clamp(7px,.76vw,9px);letter-spacing:.32em;color:#8a3030;text-transform:uppercase}
+.until-p{font-size:clamp(12px,1.3vw,14px);color:#8a4040;font-family:'Cormorant Garamond',serif}
+
+.venue-name{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4.5vw,54px);color:#5c1a1a;line-height:1.1;margin-bottom:10px}
+.venue-addr{font-family:'Cinzel',serif;font-size:clamp(7px,.8vw,10px);letter-spacing:.45em;color:#7a2a2a;text-transform:uppercase;line-height:2.1;margin-bottom:18px}
+.venue-date{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3vw,34px);color:#5c1a1a;margin-bottom:12px}
+.venue-reception{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(17px,2.5vw,26px);color:#5c1a1a}
+
+.menu-sec{max-width:500px}
+.mc-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#5c1a1a;display:block;margin:20px 0 4px}
+.mc-label:first-of-type{margin-top:0}
+.mc-name{font-size:15px;color:#5c1a1a;margin-bottom:2px}
+.mc-note{font-size:13px;font-style:italic;color:#8a4040}
+.mc-wine{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#5c1a1a;margin-top:20px}
+
+.dress-attire{font-size:clamp(20px,3vw,28px);color:#5c1a1a;margin-bottom:10px;font-weight:400}
+.no-white{font-style:italic;font-size:clamp(16px,2.2vw,22px);color:#5c1a1a}
+
+.gifts-love{font-style:italic;font-size:clamp(22px,3.5vw,36px);color:#5c1a1a;margin-bottom:22px}
+.bank-box{border:1px solid rgba(92,26,26,.45);padding:18px 28px;display:inline-block;margin-top:10px;text-align:left}
+.bank-ln{font-family:'Cormorant Garamond',serif;font-size:clamp(11px,1.3vw,14px);color:#5c1a1a;line-height:2}
+
+.tp-place{font-size:clamp(22px,3.5vw,38px);color:#5c1a1a;margin-bottom:4px;font-weight:400}
+.tp-time{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.2vw,32px);color:#5c1a1a;margin-bottom:30px}
+.tp-note{font-style:italic;font-size:clamp(16px,2.1vw,22px);color:#5c1a1a;margin-top:20px;max-width:540px;margin-left:auto;margin-right:auto}
+
+.rsvp-sec{max-width:600px}
+.rsvp-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(90,30,30,.28);border-radius:20px;padding:6px 16px;font-family:'Cinzel',serif;font-size:clamp(8px,.8vw,9.5px);letter-spacing:.2em;color:#7a3030;margin-bottom:18px}
+.rsvp-card{border:1px solid rgba(90,30,30,.18);border-radius:10px;padding:clamp(22px,4vw,40px);margin-top:26px;background:#fff;text-align:left}
+.f-grp{margin-bottom:20px}
+.f-lbl{font-family:'Cinzel',serif;font-size:clamp(7px,.76vw,9px);letter-spacing:.42em;text-transform:uppercase;color:#7a3030;display:block;margin-bottom:8px}
+.f-input,.f-ta{width:100%;padding:12px 14px;border:1px solid rgba(90,30,30,.2);border-radius:6px;font-family:'Cormorant Garamond',serif;font-size:clamp(13px,1.45vw,16px);color:#4a1515;background:#fdfaf6;outline:none;transition:border-color .3s}
+.f-input:focus,.f-ta:focus{border-color:#8b2020}
+.f-ta{resize:vertical;min-height:90px}
+.attend-row{display:flex;gap:12px;flex-wrap:wrap}
+.attend-btn{flex:1;min-width:120px;padding:12px;border:1px solid rgba(90,30,30,.25);border-radius:6px;background:transparent;font-family:'Cormorant Garamond',serif;font-size:clamp(13px,1.45vw,16px);color:#4a1515;cursor:pointer;transition:all .3s}
+.attend-btn:hover,.attend-btn.sel{background:#5c1a1a;color:#fff;border-color:#5c1a1a}
+.confirm-btn{width:100%;padding:14px;background:#b08888;border:none;border-radius:6px;font-family:'Cinzel',serif;font-size:clamp(9px,.9vw,11px);letter-spacing:.35em;text-transform:uppercase;color:#fff;cursor:pointer;transition:background .3s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.confirm-btn:hover{background:#8b2020}
+
+.ty-outer{background:#5c1a1a;padding:clamp(50px,8vw,90px) 20px;text-align:center;width:100%}
+.ty-card{max-width:480px;margin:0 auto;background:#f8f4ee;padding:clamp(38px,5.5vw,58px) clamp(28px,5vw,50px);position:relative;overflow:hidden}
+.ty-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(30px,5vw,52px);color:#5c1a1a;margin-bottom:18px}
+.ty-body{font-size:clamp(14px,1.5vw,16px);color:#5c1a1a;line-height:1.85;margin-bottom:20px}
+.ty-names{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,3.5vw,32px);color:#5c1a1a}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+#soundBtn{position:fixed;bottom:18px;right:18px;width:40px;height:40px;border-radius:50%;background:rgba(92,26,26,.8);border:1px solid rgba(255,220,180,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:8000;transition:background .3s,box-shadow .3s}
+#soundBtn:hover{background:#8b2020}
+#soundBtn svg{width:18px;height:18px;fill:#f5f0e8}
+#soundBtn.playing{animation:musicPulse 2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(139,32,32,.5)}
+@keyframes musicPulse{0%{box-shadow:0 0 0 0 rgba(200,80,80,.55)}70%{box-shadow:0 0 0 10px rgba(200,80,80,0)}100%{box-shadow:0 0 0 0 rgba(200,80,80,0)}}
+.music-label{position:fixed;bottom:64px;right:12px;font-family:'Cinzel',serif;font-size:8px;letter-spacing:.35em;color:rgba(92,26,26,.55);text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.music-label.show{opacity:1}
+
+/* illustration wrappers */
+.illus-wrap{margin:0 auto;display:block}
+</style>
+</head>
+<body>
+
+<canvas id="animCanvas"></canvas>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-curtain hero-curtain-left" id="hLeft">
+    <svg width="100%" height="100%" viewBox="0 0 340 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vL" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#1a0000"/><stop offset="7%" stop-color="#4e0000"/>
+          <stop offset="15%" stop-color="#780606"/><stop offset="24%" stop-color="#580000"/>
+          <stop offset="33%" stop-color="#880e0e"/><stop offset="42%" stop-color="#650000"/>
+          <stop offset="51%" stop-color="#960a0a"/><stop offset="60%" stop-color="#6c0000"/>
+          <stop offset="70%" stop-color="#9e1212"/><stop offset="80%" stop-color="#680000"/>
+          <stop offset="90%" stop-color="#880e0e"/><stop offset="100%" stop-color="#220000"/>
+        </linearGradient>
+        <linearGradient id="sL" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="rgba(255,140,140,.12)"/>
+          <stop offset="35%" stop-color="rgba(255,60,60,.03)"/>
+          <stop offset="65%" stop-color="rgba(0,0,0,0)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,.25)"/>
+        </linearGradient>
+        <clipPath id="cL"><path d="M0,0 L272,0 C182,225 162,425 162,520 C162,618 184,805 212,1000 L0,1000 Z"/></clipPath>
+      </defs>
+      <path d="M0,0 L272,0 C182,225 162,425 162,520 C162,618 184,805 212,1000 L0,1000 Z" fill="url(#vL)"/>
+      <path d="M0,0 L272,0 C182,225 162,425 162,520 C162,618 184,805 212,1000 L0,1000 Z" fill="url(#sL)"/>
+      <g clip-path="url(#cL)" stroke-linecap="round" fill="none">
+        <path d="M26,0 C24,335 26,665 28,1000" stroke="rgba(255,208,208,.50)" stroke-width="1.4"/>
+        <path d="M28,0 C26,335 28,665 30,1000" stroke="rgba(255,245,245,.12)" stroke-width="4"/>
+        <path d="M55,0 C52,335 54,665 57,1000" stroke="rgba(255,212,212,.52)" stroke-width="1.3"/>
+        <path d="M57,0 C54,335 56,665 59,1000" stroke="rgba(255,245,245,.11)" stroke-width="4"/>
+        <path d="M85,0 C81,335 84,665 87,1000" stroke="rgba(255,215,215,.54)" stroke-width="1.3"/>
+        <path d="M87,0 C83,335 86,665 89,1000" stroke="rgba(255,245,245,.11)" stroke-width="3.5"/>
+        <path d="M116,0 C111,335 115,665 118,1000" stroke="rgba(255,210,210,.50)" stroke-width="1.2"/>
+        <path d="M118,0 C113,335 117,665 120,1000" stroke="rgba(255,245,245,.10)" stroke-width="3.5"/>
+        <path d="M148,0 C141,335 146,665 151,1000" stroke="rgba(255,215,215,.46)" stroke-width="1.2"/>
+        <path d="M150,0 C143,335 148,665 153,1000" stroke="rgba(255,245,245,.09)" stroke-width="3"/>
+        <path d="M173,0 C160,335 166,665 175,1000" stroke="rgba(255,210,210,.38)" stroke-width="1.1"/>
+        <path d="M192,0 C167,335 174,665 195,1000" stroke="rgba(255,205,205,.28)" stroke-width="1.0"/>
+        <path d="M210,0 C167,335 170,665 212,1000" stroke="rgba(255,200,200,.18)" stroke-width="0.9"/>
+      </g>
+      <path d="M272,0 C182,225 162,425 162,520 C162,618 184,805 212,1000 L244,1000 C218,805 200,618 200,520 C200,425 220,225 304,0 Z" fill="rgba(0,0,0,.30)"/>
+    </svg>
+  </div>
+
+  <div class="hero-curtain hero-curtain-right" id="hRight">
+    <svg width="100%" height="100%" viewBox="0 0 340 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vR" x1="1" x2="0" y1="0" y2="0">
+          <stop offset="0%" stop-color="#1a0000"/><stop offset="7%" stop-color="#4e0000"/>
+          <stop offset="15%" stop-color="#780606"/><stop offset="24%" stop-color="#580000"/>
+          <stop offset="33%" stop-color="#880e0e"/><stop offset="42%" stop-color="#650000"/>
+          <stop offset="51%" stop-color="#960a0a"/><stop offset="60%" stop-color="#6c0000"/>
+          <stop offset="70%" stop-color="#9e1212"/><stop offset="80%" stop-color="#680000"/>
+          <stop offset="90%" stop-color="#880e0e"/><stop offset="100%" stop-color="#220000"/>
+        </linearGradient>
+        <linearGradient id="sR" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="rgba(255,140,140,.12)"/>
+          <stop offset="35%" stop-color="rgba(255,60,60,.03)"/>
+          <stop offset="65%" stop-color="rgba(0,0,0,0)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,.25)"/>
+        </linearGradient>
+        <clipPath id="cR"><path d="M340,0 L68,0 C158,225 178,425 178,520 C178,618 156,805 128,1000 L340,1000 Z"/></clipPath>
+      </defs>
+      <path d="M340,0 L68,0 C158,225 178,425 178,520 C178,618 156,805 128,1000 L340,1000 Z" fill="url(#vR)"/>
+      <path d="M340,0 L68,0 C158,225 178,425 178,520 C178,618 156,805 128,1000 L340,1000 Z" fill="url(#sR)"/>
+      <g clip-path="url(#cR)" stroke-linecap="round" fill="none">
+        <path d="M314,0 C316,335 314,665 312,1000" stroke="rgba(255,208,208,.50)" stroke-width="1.4"/>
+        <path d="M312,0 C314,335 312,665 310,1000" stroke="rgba(255,245,245,.12)" stroke-width="4"/>
+        <path d="M285,0 C288,335 286,665 283,1000" stroke="rgba(255,212,212,.52)" stroke-width="1.3"/>
+        <path d="M283,0 C286,335 284,665 281,1000" stroke="rgba(255,245,245,.11)" stroke-width="4"/>
+        <path d="M255,0 C259,335 256,665 253,1000" stroke="rgba(255,215,215,.54)" stroke-width="1.3"/>
+        <path d="M253,0 C257,335 254,665 251,1000" stroke="rgba(255,245,245,.11)" stroke-width="3.5"/>
+        <path d="M224,0 C229,335 225,665 222,1000" stroke="rgba(255,210,210,.50)" stroke-width="1.2"/>
+        <path d="M192,0 C199,335 194,665 189,1000" stroke="rgba(255,215,215,.46)" stroke-width="1.2"/>
+        <path d="M167,0 C180,335 174,665 165,1000" stroke="rgba(255,210,210,.38)" stroke-width="1.1"/>
+        <path d="M148,0 C173,335 166,665 145,1000" stroke="rgba(255,205,205,.28)" stroke-width="1.0"/>
+        <path d="M130,0 C173,335 170,665 128,1000" stroke="rgba(255,200,200,.18)" stroke-width="0.9"/>
+      </g>
+      <path d="M68,0 C158,225 178,425 178,520 C178,618 156,805 128,1000 L96,1000 C120,805 140,618 140,520 C140,425 120,225 36,0 Z" fill="rgba(0,0,0,.30)"/>
+    </svg>
+  </div>
+
+  <div class="hero-center" id="heroContent">
+    <span class="invited-lbl">You are cordially invited to celebrate the wedding of</span>
+    <div class="names-block">Sam<span class="names-amp">&amp;</span>Sofia</div>
+    <p class="tagline">We would like to invite you to celebrate with us the most special day of our lives. It would be an honor to have you present at this important moment.</p>
+  </div>
+  <div class="scroll-cue" id="scrollCue">
+    <span>Scroll</span>
+    <svg class="scroll-arrow" viewBox="0 0 14 18" fill="none"><path d="M7 0v13M2 9l5 7 5-7" stroke="#7a2a2a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+
+<!-- ══ REVEAL ══ -->
+<section class="sec reveal">
+  <h2 class="sec-title">Reveal</h2>
+  <span class="scratch-lbl">Scratch to discover the date</span>
+  <div class="scratch-row">
+    <div class="scratch-wrap"><div class="scratch-hidden">10</div><canvas class="scratch-cvs"></canvas></div>
+    <div class="scratch-wrap"><div class="scratch-hidden">Sept</div><canvas class="scratch-cvs"></canvas></div>
+    <div class="scratch-wrap"><div class="scratch-hidden">2027</div><canvas class="scratch-cvs"></canvas></div>
+  </div>
+  <p class="married-p">We're getting married!</p>
+</section>
+
+
+<!-- ══ COUNTDOWN ══ -->
+<section class="sec reveal" style="max-width:680px;">
+  <h2 class="sec-title" style="font-size:clamp(34px,5.8vw,70px);font-style:normal;">Countdown</h2>
+  <div class="cd-row">
+    <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl">Days</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Hours</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Min</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Sec</span></div>
+  </div>
+  <p class="until-p">until the big day</p>
+</section>
+
+
+<!-- ══ VENUE ══ -->
+<section class="sec reveal">
+  <span class="sec-lbl">The celebration will take place at</span>
+
+  <!-- PREMIUM VILLA ILLUSTRATION -->
+  <div style="margin:28px auto 32px;max-width:min(620px,92vw);">
+    <svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+      <g fill="none" stroke="#7a2020" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- ── SKY TEXTURE (fine horizontal hatch, very light) ── -->
+        <g stroke="rgba(122,32,32,.06)" stroke-width="0.5">
+          <line x1="0" y1="30" x2="620" y2="30"/><line x1="0" y1="38" x2="620" y2="38"/>
+          <line x1="0" y1="46" x2="620" y2="46"/><line x1="0" y1="54" x2="620" y2="54"/>
+          <line x1="0" y1="62" x2="620" y2="62"/>
+        </g>
+
+        <!-- ══ MAIN CENTRAL PALAZZO ══ -->
+        <!-- Main facade -->
+        <rect x="170" y="82" width="280" height="168" stroke-width="1.1"/>
+        <!-- Roof cornice -->
+        <rect x="162" y="74" width="296" height="10" stroke-width="0.9" fill="rgba(122,32,32,.04)"/>
+        <!-- Roofline balustrade -->
+        <line x1="162" y1="74" x2="458" y2="74" stroke-width="1"/>
+        <g stroke-width="0.7">
+          <line x1="172" y1="74" x2="172" y2="68"/><line x1="186" y1="74" x2="186" y2="68"/>
+          <line x1="200" y1="74" x2="200" y2="68"/><line x1="214" y1="74" x2="214" y2="68"/>
+          <line x1="228" y1="74" x2="228" y2="68"/><line x1="242" y1="74" x2="242" y2="68"/>
+          <line x1="256" y1="74" x2="256" y2="68"/><line x1="270" y1="74" x2="270" y2="68"/>
+          <line x1="284" y1="74" x2="284" y2="68"/><line x1="298" y1="74" x2="298" y2="68"/>
+          <line x1="312" y1="74" x2="312" y2="68"/><line x1="326" y1="74" x2="326" y2="68"/>
+          <line x1="340" y1="74" x2="340" y2="68"/><line x1="354" y1="74" x2="354" y2="68"/>
+          <line x1="368" y1="74" x2="368" y2="68"/><line x1="382" y1="74" x2="382" y2="68"/>
+          <line x1="396" y1="74" x2="396" y2="68"/><line x1="410" y1="74" x2="410" y2="68"/>
+          <line x1="424" y1="74" x2="424" y2="68"/><line x1="438" y1="74" x2="438" y2="68"/>
+          <line x1="452" y1="74" x2="452" y2="68"/>
+        </g>
+        <line x1="162" y1="68" x2="458" y2="68" stroke-width="0.8"/>
+
+        <!-- Dome / pediment center -->
+        <path d="M270,74 Q310,42 350,74" stroke-width="1.1"/>
+        <path d="M278,74 Q310,48 342,74" stroke-width="0.6" stroke-dasharray="3,2"/>
+        <!-- Dome top cupola -->
+        <ellipse cx="310" cy="42" rx="14" ry="8" stroke-width="0.9" fill="rgba(122,32,32,.05)"/>
+        <ellipse cx="310" cy="38" rx="8" ry="5" stroke-width="0.8" fill="rgba(122,32,32,.08)"/>
+        <line x1="310" y1="33" x2="310" y2="26" stroke-width="1"/>
+        <path d="M306,26 Q310,22 314,26" stroke-width="0.8"/>
+        <!-- Dome ribs -->
+        <path d="M296,74 Q298,60 310,42" stroke-width="0.5" opacity="0.6"/>
+        <path d="M324,74 Q322,60 310,42" stroke-width="0.5" opacity="0.6"/>
+        <path d="M304,74 Q304,54 310,42" stroke-width="0.5" opacity="0.5"/>
+        <path d="M316,74 Q316,54 310,42" stroke-width="0.5" opacity="0.5"/>
+
+        <!-- Central facade columns -->
+        <g stroke-width="0.8">
+          <line x1="200" y1="74" x2="200" y2="250"/><line x1="222" y1="74" x2="222" y2="250"/>
+          <line x1="398" y1="74" x2="398" y2="250"/><line x1="420" y1="74" x2="420" y2="250"/>
+        </g>
+        <!-- Column base caps -->
+        <line x1="196" y1="84" x2="226" y2="84" stroke-width="0.7"/>
+        <line x1="394" y1="84" x2="424" y2="84" stroke-width="0.7"/>
+
+        <!-- Upper floor windows (arched) - left group -->
+        <g stroke-width="0.85">
+          <path d="M182,100 L182,136 Q194,92 206,100"/>
+          <line x1="182" y1="136" x2="206" y2="136"/>
+          <!-- Window panes -->
+          <line x1="194" y1="100" x2="194" y2="136" stroke-width="0.5"/>
+          <line x1="182" y1="118" x2="206" y2="118" stroke-width="0.5"/>
+          <!-- Sill -->
+          <rect x="180" y="136" width="28" height="3" fill="rgba(122,32,32,.1)"/>
+          <!-- Shutters hint -->
+          <line x1="180" y1="100" x2="180" y2="136" stroke-width="0.5"/>
+          <line x1="208" y1="100" x2="208" y2="136" stroke-width="0.5"/>
+        </g>
+        <g stroke-width="0.85">
+          <path d="M228,100 L228,136 Q240,92 252,100"/>
+          <line x1="228" y1="136" x2="252" y2="136"/>
+          <line x1="240" y1="100" x2="240" y2="136" stroke-width="0.5"/>
+          <line x1="228" y1="118" x2="252" y2="118" stroke-width="0.5"/>
+          <rect x="226" y="136" width="28" height="3" fill="rgba(122,32,32,.1)"/>
+        </g>
+        <!-- Upper windows right group -->
+        <g stroke-width="0.85">
+          <path d="M368,100 L368,136 Q380,92 392,100"/>
+          <line x1="368" y1="136" x2="392" y2="136"/>
+          <line x1="380" y1="100" x2="380" y2="136" stroke-width="0.5"/>
+          <line x1="368" y1="118" x2="392" y2="118" stroke-width="0.5"/>
+          <rect x="366" y="136" width="28" height="3" fill="rgba(122,32,32,.1)"/>
+        </g>
+        <g stroke-width="0.85">
+          <path d="M424,100 L424,136 Q436,92 448,100"/>
+          <line x1="424" y1="136" x2="448" y2="136"/>
+          <line x1="436" y1="100" x2="436" y2="136" stroke-width="0.5"/>
+          <line x1="424" y1="118" x2="448" y2="118" stroke-width="0.5"/>
+          <rect x="422" y="136" width="28" height="3" fill="rgba(122,32,32,.1)"/>
+        </g>
+
+        <!-- Center upper niche window (larger) -->
+        <path d="M286,96 L286,140 Q310,82 334,96" stroke-width="1"/>
+        <line x1="286" y1="140" x2="334" y2="140" stroke-width="1"/>
+        <line x1="310" y1="96" x2="310" y2="140" stroke-width="0.6"/>
+        <line x1="286" y1="118" x2="334" y2="118" stroke-width="0.6"/>
+        <rect x="284" y="140" width="52" height="4" fill="rgba(122,32,32,.1)" stroke-width="0.7"/>
+
+        <!-- Lower floor: Grand arched doorway -->
+        <path d="M280,250 L280,194 Q310,174 340,194 L340,250" stroke-width="1.1" fill="rgba(122,32,32,.06)"/>
+        <line x1="280" y1="250" x2="340" y2="250" stroke-width="0.8"/>
+        <!-- Door detail -->
+        <line x1="310" y1="194" x2="310" y2="250" stroke-width="0.7"/>
+        <path d="M280,222 Q310,212 340,222" stroke-width="0.6"/>
+        <!-- Fanlight above door -->
+        <path d="M285,194 Q310,180 335,194" stroke-width="0.6" stroke-dasharray="2.5,2"/>
+        <!-- Door knockers -->
+        <circle cx="303" cy="234" r="2.5" stroke-width="0.8"/>
+        <circle cx="317" cy="234" r="2.5" stroke-width="0.8"/>
+
+        <!-- Lower floor windows - left pair -->
+        <g stroke-width="0.85">
+          <rect x="183" y="162" width="34" height="44" rx="2"/>
+          <path d="M183,168 Q200,158 217,168" stroke-width="0.6"/>
+          <line x1="200" y1="162" x2="200" y2="206" stroke-width="0.5"/>
+          <line x1="183" y1="184" x2="217" y2="184" stroke-width="0.5"/>
+          <rect x="181" y="206" width="38" height="3.5" fill="rgba(122,32,32,.1)"/>
+        </g>
+        <g stroke-width="0.85">
+          <rect x="230" y="162" width="34" height="44" rx="2"/>
+          <path d="M230,168 Q247,158 264,168" stroke-width="0.6"/>
+          <line x1="247" y1="162" x2="247" y2="206" stroke-width="0.5"/>
+          <line x1="230" y1="184" x2="264" y2="184" stroke-width="0.5"/>
+          <rect x="228" y="206" width="38" height="3.5" fill="rgba(122,32,32,.1)"/>
+        </g>
+        <!-- Lower floor windows - right pair -->
+        <g stroke-width="0.85">
+          <rect x="356" y="162" width="34" height="44" rx="2"/>
+          <path d="M356,168 Q373,158 390,168" stroke-width="0.6"/>
+          <line x1="373" y1="162" x2="373" y2="206" stroke-width="0.5"/>
+          <line x1="356" y1="184" x2="390" y2="184" stroke-width="0.5"/>
+          <rect x="354" y="206" width="38" height="3.5" fill="rgba(122,32,32,.1)"/>
+        </g>
+        <g stroke-width="0.85">
+          <rect x="403" y="162" width="34" height="44" rx="2"/>
+          <path d="M403,168 Q420,158 437,168" stroke-width="0.6"/>
+          <line x1="420" y1="162" x2="420" y2="206" stroke-width="0.5"/>
+          <line x1="403" y1="184" x2="437" y2="184" stroke-width="0.5"/>
+          <rect x="401" y="206" width="38" height="3.5" fill="rgba(122,32,32,.1)"/>
+        </g>
+
+        <!-- Wall rustication (horizontal joints) -->
+        <g stroke-width="0.35" stroke="rgba(122,32,32,.28)">
+          <line x1="170" y1="155" x2="450" y2="155"/>
+          <line x1="170" y1="92" x2="450" y2="92"/>
+        </g>
+
+        <!-- Base steps -->
+        <rect x="210" y="250" width="200" height="8" stroke-width="0.9" fill="rgba(122,32,32,.05)"/>
+        <rect x="200" y="258" width="220" height="7" stroke-width="0.9" fill="rgba(122,32,32,.05)"/>
+        <rect x="186" y="265" width="248" height="6" stroke-width="0.9" fill="rgba(122,32,32,.05)"/>
+
+        <!-- ══ LEFT WING ══ -->
+        <rect x="60" y="108" width="110" height="142" stroke-width="0.9" fill="rgba(122,32,32,.02)"/>
+        <!-- Wing roof cornice -->
+        <rect x="54" y="100" width="122" height="10" stroke-width="0.8" fill="rgba(122,32,32,.04)"/>
+        <line x1="54" y1="100" x2="176" y2="100" stroke-width="0.8"/>
+        <!-- Wing pediment -->
+        <path d="M60,100 L115,76 L170,100" stroke-width="0.9"/>
+        <path d="M68,100 L115,82 L162,100" stroke-width="0.5" stroke-dasharray="3,2"/>
+        <!-- Wing columns -->
+        <line x1="74" y1="100" x2="74" y2="250" stroke-width="0.75"/>
+        <line x1="92" y1="100" x2="92" y2="250" stroke-width="0.75"/>
+        <line x1="138" y1="100" x2="138" y2="250" stroke-width="0.75"/>
+        <line x1="156" y1="100" x2="156" y2="250" stroke-width="0.75"/>
+        <!-- Wing upper windows -->
+        <path d="M100,122 L100,155 Q115,110 130,122" stroke-width="0.8"/>
+        <line x1="100" y1="155" x2="130" y2="155" stroke-width="0.8"/>
+        <line x1="115" y1="122" x2="115" y2="155" stroke-width="0.5"/>
+        <rect x="98" y="155" width="34" height="3" fill="rgba(122,32,32,.1)"/>
+        <!-- Wing lower window -->
+        <rect x="100" y="172" width="30" height="40" rx="2" stroke-width="0.8"/>
+        <path d="M100,178 Q115,168 130,178" stroke-width="0.55"/>
+        <line x1="115" y1="172" x2="115" y2="212" stroke-width="0.5"/>
+        <rect x="98" y="212" width="34" height="3" fill="rgba(122,32,32,.1)"/>
+        <!-- Wing door -->
+        <path d="M94,250 L94,216 Q103,206 112,216 L112,250" stroke-width="0.8"/>
+
+        <!-- ══ RIGHT WING ══ -->
+        <rect x="450" y="108" width="110" height="142" stroke-width="0.9" fill="rgba(122,32,32,.02)"/>
+        <rect x="444" y="100" width="122" height="10" stroke-width="0.8" fill="rgba(122,32,32,.04)"/>
+        <line x1="444" y1="100" x2="566" y2="100" stroke-width="0.8"/>
+        <path d="M450,100 L505,76 L560,100" stroke-width="0.9"/>
+        <path d="M458,100 L505,82 L552,100" stroke-width="0.5" stroke-dasharray="3,2"/>
+        <line x1="464" y1="100" x2="464" y2="250" stroke-width="0.75"/>
+        <line x1="482" y1="100" x2="482" y2="250" stroke-width="0.75"/>
+        <line x1="528" y1="100" x2="528" y2="250" stroke-width="0.75"/>
+        <line x1="546" y1="100" x2="546" y2="250" stroke-width="0.75"/>
+        <path d="M490,122 L490,155 Q505,110 520,122" stroke-width="0.8"/>
+        <line x1="490" y1="155" x2="520" y2="155" stroke-width="0.8"/>
+        <line x1="505" y1="122" x2="505" y2="155" stroke-width="0.5"/>
+        <rect x="488" y="155" width="34" height="3" fill="rgba(122,32,32,.1)"/>
+        <rect x="490" y="172" width="30" height="40" rx="2" stroke-width="0.8"/>
+        <path d="M490,178 Q505,168 520,178" stroke-width="0.55"/>
+        <line x1="505" y1="172" x2="505" y2="212" stroke-width="0.5"/>
+        <rect x="488" y="212" width="34" height="3" fill="rgba(122,32,32,.1)"/>
+        <path d="M508,250 L508,216 Q517,206 526,216 L526,250" stroke-width="0.8"/>
+
+        <!-- Ground / base line -->
+        <line x1="18" y1="271" x2="602" y2="271" stroke-width="1.1"/>
+
+        <!-- ══ CYPRESS TREES ══ -->
+        <!-- Left tall cypress -->
+        <path d="M30,271 Q28,240 30,200 Q28,160 30,120 Q32,90 30,60" stroke-width="2" stroke-linecap="round"/>
+        <!-- Cypress foliage layers -->
+        <g stroke-width="0.7" opacity="0.8">
+          <path d="M30,60 Q18,72 30,78 Q42,72 30,60"/>
+          <path d="M30,78 Q14,92 30,100 Q46,92 30,78"/>
+          <path d="M30,100 Q12,116 30,124 Q48,116 30,100"/>
+          <path d="M30,124 Q10,142 30,152 Q50,142 30,124"/>
+          <path d="M30,152 Q8,172 30,184 Q52,172 30,152"/>
+          <path d="M30,184 Q6,206 30,220 Q54,206 30,184"/>
+          <path d="M30,220 Q8,238 30,250 Q52,238 30,220"/>
+          <!-- Hatching on cypress -->
+          <path d="M26,90 Q30,86 34,90 Q30,94 26,90" stroke-width="0.4"/>
+          <path d="M24,115 Q30,110 36,115 Q30,120 24,115" stroke-width="0.4"/>
+          <path d="M22,145 Q30,138 38,145 Q30,152 22,145" stroke-width="0.4"/>
+          <path d="M20,175 Q30,167 40,175 Q30,183 20,175" stroke-width="0.4"/>
+          <path d="M22,208 Q30,200 38,208 Q30,216 22,208" stroke-width="0.4"/>
+        </g>
+        <!-- Right tall cypress -->
+        <path d="M590,271 Q588,240 590,200 Q588,160 590,120 Q592,90 590,60" stroke-width="2" stroke-linecap="round"/>
+        <g stroke-width="0.7" opacity="0.8">
+          <path d="M590,60 Q578,72 590,78 Q602,72 590,60"/>
+          <path d="M590,78 Q574,92 590,100 Q606,92 590,78"/>
+          <path d="M590,100 Q572,116 590,124 Q608,116 590,100"/>
+          <path d="M590,124 Q570,142 590,152 Q610,142 590,124"/>
+          <path d="M590,152 Q568,172 590,184 Q612,172 590,152"/>
+          <path d="M590,184 Q566,206 590,220 Q614,206 590,184"/>
+          <path d="M590,220 Q568,238 590,250 Q612,238 590,220"/>
+          <path d="M586,90 Q590,86 594,90 Q590,94 586,90" stroke-width="0.4"/>
+          <path d="M584,115 Q590,110 596,115 Q590,120 584,115" stroke-width="0.4"/>
+          <path d="M582,145 Q590,138 598,145 Q590,152 582,145" stroke-width="0.4"/>
+          <path d="M580,175 Q590,167 600,175 Q590,183 580,175" stroke-width="0.4"/>
+          <path d="M582,208 Q590,200 598,208 Q590,216 582,208" stroke-width="0.4"/>
+        </g>
+
+        <!-- Medium side trees -->
+        <g stroke-width="0.7" opacity="0.75">
+          <path d="M8,271 Q7,248 8,218 Q9,195 8,165" stroke-width="1.3"/>
+          <path d="M8,165 Q-2,176 8,185 Q18,176 8,165"/>
+          <path d="M8,185 Q-4,198 8,208 Q20,198 8,185"/>
+          <path d="M8,208 Q-3,222 8,232 Q19,222 8,208"/>
+          <path d="M8,232 Q-2,246 8,255 Q18,246 8,232"/>
+        </g>
+        <g stroke-width="0.7" opacity="0.75">
+          <path d="M612,271 Q611,248 612,218 Q613,195 612,165" stroke-width="1.3"/>
+          <path d="M612,165 Q602,176 612,185 Q622,176 612,165"/>
+          <path d="M612,185 Q600,198 612,208 Q624,198 612,185"/>
+          <path d="M612,208 Q601,222 612,232 Q623,222 612,208"/>
+          <path d="M612,232 Q602,246 612,255 Q622,246 612,232"/>
+        </g>
+
+        <!-- ══ FOUNTAIN ══ -->
+        <!-- Outer basin -->
+        <ellipse cx="310" cy="286" rx="46" ry="13" stroke-width="0.9"/>
+        <!-- Basin rim detail -->
+        <ellipse cx="310" cy="285" rx="42" ry="10" stroke-width="0.5" stroke-dasharray="3,2.5"/>
+        <!-- Inner raised tier -->
+        <ellipse cx="310" cy="282" rx="28" ry="8" stroke-width="0.85"/>
+        <ellipse cx="310" cy="281" rx="24" ry="6" stroke-width="0.5"/>
+        <!-- Pedestal column -->
+        <line x1="308" y1="274" x2="308" y2="265" stroke-width="1.4"/>
+        <line x1="312" y1="274" x2="312" y2="265" stroke-width="1.4"/>
+        <!-- Top bowl -->
+        <path d="M300,265 Q310,258 320,265" stroke-width="0.9"/>
+        <ellipse cx="310" cy="265" rx="10" ry="3.5" stroke-width="0.8"/>
+        <!-- Water spray -->
+        <path d="M310,262 Q306,255 304,248" stroke-width="0.6" stroke-dasharray="2,1.5"/>
+        <path d="M310,262 Q312,254 316,247" stroke-width="0.6" stroke-dasharray="2,1.5"/>
+        <path d="M310,262 Q310,254 310,246" stroke-width="0.6" stroke-dasharray="2,1.5"/>
+        <!-- Water ripple in basin -->
+        <ellipse cx="310" cy="286" rx="20" ry="5" stroke-width="0.4" stroke-dasharray="3,3"/>
+
+        <!-- ══ HEDGE TOPIARY ══ -->
+        <g stroke-width="0.75">
+          <!-- Left hedge row -->
+          <path d="M60,265 Q80,255 100,260 Q80,270 60,265"/>
+          <path d="M62,260 Q82,248 102,255"/>
+          <path d="M104,262 Q118,254 132,258 Q118,266 104,262"/>
+          <!-- Right hedge row -->
+          <path d="M488,265 Q508,255 528,260 Q508,270 488,265"/>
+          <path d="M490,260 Q510,248 530,255"/>
+          <path d="M532,262 Q546,254 560,258 Q546,266 532,262"/>
+        </g>
+
+        <!-- ══ DRIVEWAY PATH ══ -->
+        <path d="M260,271 Q310,278 360,271" stroke-width="0.7" stroke-dasharray="5,3"/>
+        <path d="M232,285 Q310,296 388,285" stroke-width="0.6" stroke-dasharray="4,3.5"/>
+        <path d="M210,295 Q310,308 410,295" stroke-width="0.5" stroke-dasharray="3,4"/>
+
+        <!-- Ground grass hatch -->
+        <g stroke-width="0.35" opacity="0.35">
+          <path d="M50,275 Q55,271 60,275"/><path d="M75,277 Q80,273 85,277"/>
+          <path d="M105,276 Q110,272 115,276"/><path d="M130,278 Q135,274 140,278"/>
+          <path d="M158,276 Q163,272 168,276"/>
+          <path d="M452,276 Q457,272 462,276"/><path d="M478,278 Q483,274 488,278"/>
+          <path d="M508,276 Q513,272 518,276"/><path d="M535,277 Q540,273 545,277"/>
+          <path d="M558,276 Q563,272 568,276"/>
+        </g>
+
+        <!-- Chimneys on roof -->
+        <rect x="218" y="58" width="10" height="18" stroke-width="0.7"/>
+        <rect x="215" y="56" width="16" height="4" stroke-width="0.7"/>
+        <rect x="392" y="58" width="10" height="18" stroke-width="0.7"/>
+        <rect x="389" y="56" width="16" height="4" stroke-width="0.7"/>
+        <rect x="86" y="84" width="8" height="14" stroke-width="0.6"/>
+        <rect x="84" y="82" width="12" height="3" stroke-width="0.6"/>
+        <rect x="526" y="84" width="8" height="14" stroke-width="0.6"/>
+        <rect x="524" y="82" width="12" height="3" stroke-width="0.6"/>
+
+      </g>
+    </svg>
+  </div>
+
+  <h2 class="venue-name">Villa Medicea di Artimino</h2>
+  <p class="venue-addr">Via di Papa Leone X, 28<br>Artimino, Florencia</p>
+  <p class="venue-date">September 10, 2027</p>
+  <p class="venue-reception">Reception to Follow</p>
+</section>
+
+
+<!-- ══ MENU CARD ══ -->
+<section class="sec menu-sec reveal" style="max-width:500px;">
+  <div style="position:relative;display:inline-block;width:100%;">
+    <svg id="menuBorder" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;" viewBox="0 0 440 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="menuBorderPath" fill="none" stroke="#8b2020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div style="padding:clamp(28px,4vw,48px) clamp(30px,5vw,56px);text-align:center;">
+
+      <!-- PREMIUM RIBBON BOW ILLUSTRATION -->
+      <svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg" style="width:min(220px,65%);margin:0 auto 8px;display:block;">
+        <g fill="none" stroke="#8b2020" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Left bow loop - outer -->
+          <path d="M110,52 C90,44 55,28 30,34 C14,38 12,50 22,56 C36,64 70,56 110,52" stroke-width="1.3"/>
+          <!-- Left bow loop - inner fold -->
+          <path d="M110,52 C92,46 62,32 40,38 C28,42 26,52 36,56 C50,62 78,56 110,52" stroke-width="0.9"/>
+          <!-- Left loop shading lines -->
+          <path d="M60,32 Q55,42 58,52" stroke-width="0.5" opacity="0.6"/>
+          <path d="M42,36 Q38,46 42,54" stroke-width="0.5" opacity="0.6"/>
+          <path d="M26,42 Q24,50 28,56" stroke-width="0.5" opacity="0.5"/>
+          <!-- Left loop highlights -->
+          <path d="M80,34 Q76,44 78,52" stroke-width="0.8" opacity="0.8"/>
+          <path d="M66,30 Q62,40 65,50" stroke-width="0.8" opacity="0.7"/>
+
+          <!-- Right bow loop - outer -->
+          <path d="M110,52 C130,44 165,28 190,34 C206,38 208,50 198,56 C184,64 150,56 110,52" stroke-width="1.3"/>
+          <!-- Right bow loop - inner fold -->
+          <path d="M110,52 C128,46 158,32 180,38 C192,42 194,52 184,56 C170,62 142,56 110,52" stroke-width="0.9"/>
+          <!-- Right loop shading -->
+          <path d="M160,32 Q165,42 162,52" stroke-width="0.5" opacity="0.6"/>
+          <path d="M178,36 Q182,46 178,54" stroke-width="0.5" opacity="0.6"/>
+          <path d="M194,42 Q196,50 192,56" stroke-width="0.5" opacity="0.5"/>
+          <path d="M140,34 Q144,44 142,52" stroke-width="0.8" opacity="0.8"/>
+          <path d="M154,30 Q158,40 155,50" stroke-width="0.8" opacity="0.7"/>
+
+          <!-- Center knot -->
+          <ellipse cx="110" cy="52" rx="12" ry="9" stroke-width="1.2"/>
+          <ellipse cx="110" cy="52" rx="7" ry="5.5" stroke-width="0.8"/>
+          <!-- Knot creases -->
+          <path d="M104,48 Q110,45 116,48" stroke-width="0.5"/>
+          <path d="M103,52 Q110,50 117,52" stroke-width="0.5"/>
+          <path d="M104,56 Q110,59 116,56" stroke-width="0.5"/>
+
+          <!-- Left ribbon tail -->
+          <path d="M104,60 C96,70 80,80 65,90" stroke-width="1.2"/>
+          <path d="M108,62 C102,72 88,82 74,92" stroke-width="0.8"/>
+          <!-- Tail shading -->
+          <path d="M100,66 C94,74 82,84 70,92" stroke-width="0.45" opacity="0.6"/>
+          <!-- Left tail end v-cut -->
+          <path d="M65,90 Q69,96 74,92 Q78,98 82,96" stroke-width="0.9"/>
+
+          <!-- Right ribbon tail -->
+          <path d="M116,60 C124,70 140,80 155,90" stroke-width="1.2"/>
+          <path d="M112,62 C118,72 132,82 146,92" stroke-width="0.8"/>
+          <path d="M120,66 C126,74 138,84 150,92" stroke-width="0.45" opacity="0.6"/>
+          <!-- Right tail end v-cut -->
+          <path d="M155,90 Q151,96 146,92 Q142,98 138,96" stroke-width="0.9"/>
+        </g>
+      </svg>
+
+      <div style="height:clamp(20px,3.5vh,38px);"></div>
+
+      <span class="mc-label">Aperitivo</span>
+      <p class="mc-name">Selección de antipasti toscanos</p>
+      <p class="mc-note">Bruschetta, crostini &amp; affettati misti</p>
+
+      <span class="mc-label">Primo</span>
+      <p class="mc-name">Risotto al tartufo nero di Norcia</p>
+      <p class="mc-note">con parmigiano reggiano 24 mesi</p>
+
+      <span class="mc-label">Secondo</span>
+      <p class="mc-name">Filetto di manzo alla griglia</p>
+      <p class="mc-note">con salsa al vino rosso e verdure di stagione</p>
+
+      <span class="mc-label">Dolce</span>
+      <p class="mc-name">Torta nuziale con crema di mascarpone</p>
+      <p class="mc-note">e frutti di bosco freschi</p>
+
+      <p class="mc-wine">Vini della Tenuta</p>
+
+      <div style="height:clamp(20px,3.5vh,38px);"></div>
+
+      <!-- PREMIUM DINING TABLE ILLUSTRATION -->
+      <svg viewBox="0 0 360 165" xmlns="http://www.w3.org/2000/svg" style="width:min(360px,92%);margin:0 auto;display:block;">
+        <g fill="none" stroke="#8b2020" stroke-linecap="round" stroke-linejoin="round">
+
+          <!-- TABLE CLOTH with draped folds -->
+          <!-- Main table surface -->
+          <path d="M35,78 Q180,68 325,78 L332,118 Q180,126 28,118 Z" stroke-width="1"/>
+          <!-- Tablecloth drape left -->
+          <path d="M28,118 Q22,128 18,140 Q22,148 30,146 Q36,136 35,118"/>
+          <path d="M22,126 Q18,134 18,140" stroke-width="0.5"/>
+          <!-- Tablecloth drape right -->
+          <path d="M332,118 Q338,128 342,140 Q338,148 330,146 Q324,136 325,118"/>
+          <path d="M338,126 Q342,134 342,140" stroke-width="0.5"/>
+          <!-- Table cloth fold lines (linen texture) -->
+          <path d="M35,78 Q180,70 325,78" stroke-width="0.5" stroke-dasharray="4,3"/>
+          <path d="M30,96 Q180,88 330,96" stroke-width="0.4" opacity="0.6"/>
+          <path d="M28,110 Q180,104 332,110" stroke-width="0.4" opacity="0.5"/>
+          <!-- Front drape scallop edge -->
+          <path d="M24,118 Q35,112 46,118 Q57,124 68,118 Q79,112 90,118 Q101,124 112,118 Q123,112 134,118 Q145,124 156,118 Q167,112 178,118 Q189,124 200,118 Q211,112 222,118 Q233,124 244,118 Q255,112 266,118 Q277,124 288,118 Q299,112 310,118 Q321,124 332,118" stroke-width="0.7" opacity="0.8"/>
+
+          <!-- CHAIRS - Back row (showing tops) -->
+          <g stroke-width="0.75" opacity="0.8">
+            <!-- Chair back left -->
+            <path d="M50,78 Q50,56 50,52 Q62,48 74,52 Q74,56 74,78"/>
+            <path d="M50,62 Q62,58 74,62"/>
+            <path d="M50,52 L50,46 Q62,42 74,46 L74,52"/>
+            <!-- Chair legs suggestion -->
+            <line x1="52" y1="78" x2="50" y2="88"/><line x1="72" y1="78" x2="74" y2="88"/>
+          </g>
+          <g stroke-width="0.75" opacity="0.8">
+            <!-- Chair back center-left -->
+            <path d="M115,72 Q115,50 115,46 Q127,42 139,46 Q139,50 139,72"/>
+            <path d="M115,58 Q127,54 139,58"/>
+            <path d="M115,46 L115,40 Q127,36 139,40 L139,46"/>
+            <line x1="117" y1="72" x2="115" y2="84"/><line x1="137" y1="72" x2="139" y2="84"/>
+          </g>
+          <g stroke-width="0.75" opacity="0.8">
+            <!-- Chair back center -->
+            <path d="M165,70 Q165,48 165,44 Q177,40 189,44 Q189,48 189,70"/>
+            <path d="M165,56 Q177,52 189,56"/>
+            <path d="M165,44 L165,38 Q177,34 189,38 L189,44"/>
+            <line x1="167" y1="70" x2="165" y2="82"/><line x1="187" y1="70" x2="189" y2="82"/>
+          </g>
+          <g stroke-width="0.75" opacity="0.8">
+            <path d="M215,70 Q215,48 215,44 Q227,40 239,44 Q239,48 239,70"/>
+            <path d="M215,56 Q227,52 239,56"/>
+            <path d="M215,44 L215,38 Q227,34 239,38 L239,44"/>
+            <line x1="217" y1="70" x2="215" y2="82"/><line x1="237" y1="70" x2="239" y2="82"/>
+          </g>
+          <g stroke-width="0.75" opacity="0.8">
+            <path d="M278,74 Q278,52 278,48 Q290,44 302,48 Q302,52 302,74"/>
+            <path d="M278,60 Q290,56 302,60"/>
+            <path d="M278,48 L278,42 Q290,38 302,42 L302,48"/>
+            <line x1="280" y1="74" x2="278" y2="86"/><line x1="300" y1="74" x2="302" y2="86"/>
+          </g>
+
+          <!-- PLATES -->
+          <!-- Plate 1 left -->
+          <ellipse cx="90" cy="96" rx="22" ry="10" stroke-width="0.85"/>
+          <ellipse cx="90" cy="96" rx="15" ry="7" stroke-width="0.6"/>
+          <ellipse cx="90" cy="96" rx="7" ry="3" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <!-- Plate 2 -->
+          <ellipse cx="180" cy="92" rx="22" ry="10" stroke-width="0.85"/>
+          <ellipse cx="180" cy="92" rx="15" ry="7" stroke-width="0.6"/>
+          <ellipse cx="180" cy="92" rx="7" ry="3" stroke-width="0.5" stroke-dasharray="2,1"/>
+          <!-- Plate 3 right -->
+          <ellipse cx="270" cy="96" rx="22" ry="10" stroke-width="0.85"/>
+          <ellipse cx="270" cy="96" rx="15" ry="7" stroke-width="0.6"/>
+          <ellipse cx="270" cy="92" rx="7" ry="3" stroke-width="0.5" stroke-dasharray="2,1"/>
+
+          <!-- CUTLERY -->
+          <!-- Left plate knife & fork -->
+          <path d="M66,86 Q67,90 67,104 Q66,106 65,104 Q64,90 66,86" stroke-width="0.75"/>
+          <path d="M60,86 L60,104" stroke-width="0.75"/>
+          <path d="M58,86 Q58,92 60,93 Q62,92 62,86" stroke-width="0.6"/>
+          <!-- Left spoon -->
+          <path d="M112,86 Q113,90 113,104" stroke-width="0.75"/>
+          <ellipse cx="113" cy="84" rx="2.5" ry="3" stroke-width="0.7"/>
+
+          <!-- Center cutlery -->
+          <path d="M156,82 Q157,86 157,100 Q156,102 155,100 Q154,86 156,82" stroke-width="0.75"/>
+          <path d="M150,82 L150,100" stroke-width="0.75"/>
+          <path d="M148,82 Q148,88 150,89 Q152,88 152,82" stroke-width="0.6"/>
+          <path d="M202,82 Q203,86 203,100" stroke-width="0.75"/>
+          <ellipse cx="203" cy="80" rx="2.5" ry="3" stroke-width="0.7"/>
+
+          <!-- Right plate cutlery -->
+          <path d="M246,86 Q247,90 247,104 Q246,106 245,104 Q244,90 246,86" stroke-width="0.75"/>
+          <path d="M240,86 L240,104" stroke-width="0.75"/>
+          <path d="M238,86 Q238,92 240,93 Q242,92 242,86" stroke-width="0.6"/>
+          <path d="M295,86 Q296,90 296,104" stroke-width="0.75"/>
+          <ellipse cx="296" cy="84" rx="2.5" ry="3" stroke-width="0.7"/>
+
+          <!-- WINE GLASSES -->
+          <!-- Glass left -->
+          <path d="M78,82 L76,96 Q78,100 80,96 L78,82" stroke-width="0.8"/>
+          <path d="M76,96 Q78,102 80,96" stroke-width="0.7"/>
+          <path d="M78,96 L78,104" stroke-width="0.8"/>
+          <path d="M74,104 L82,104" stroke-width="0.8"/>
+          <!-- Glass reflection -->
+          <path d="M76,84 Q77,88 76,92" stroke-width="0.4"/>
+
+          <!-- Glass center -->
+          <path d="M168,78 L166,92 Q168,96 170,92 L168,78" stroke-width="0.8"/>
+          <path d="M166,92 Q168,98 170,92" stroke-width="0.7"/>
+          <path d="M168,92 L168,104" stroke-width="0.8"/>
+          <path d="M164,104 L172,104" stroke-width="0.8"/>
+          <path d="M166,80 Q167,84 166,88" stroke-width="0.4"/>
+
+          <!-- Glass right -->
+          <path d="M258,82 L256,96 Q258,100 260,96 L258,82" stroke-width="0.8"/>
+          <path d="M256,96 Q258,102 260,96" stroke-width="0.7"/>
+          <path d="M258,96 L258,104" stroke-width="0.8"/>
+          <path d="M254,104 L262,104" stroke-width="0.8"/>
+
+          <!-- CANDLES - three center -->
+          <!-- Tall center candle -->
+          <rect x="176" y="48" width="8" height="32" stroke-width="0.8" fill="rgba(255,250,240,.4)"/>
+          <!-- Flame -->
+          <path d="M180,48 Q177,42 180,36 Q183,42 180,48" stroke-width="0.8" fill="rgba(255,200,100,.3)"/>
+          <path d="M180,46 Q178,43 180,40 Q182,43 180,46" stroke-width="0.5"/>
+          <!-- Wax drip -->
+          <path d="M178,50 Q176,54 175,56" stroke-width="0.6"/>
+          <path d="M182,50 Q184,54 185,56" stroke-width="0.6"/>
+          <!-- Candle flicker lines -->
+          <line x1="180" y1="40" x2="178" y2="34" stroke-width="0.4" opacity="0.6"/>
+
+          <!-- Left candle shorter -->
+          <rect x="148" y="54" width="6" height="24" stroke-width="0.75" fill="rgba(255,250,240,.4)"/>
+          <path d="M151,54 Q149,49 151,44 Q153,49 151,54" stroke-width="0.75" fill="rgba(255,200,100,.25)"/>
+          <path d="M148,56 Q147,60 146,62" stroke-width="0.55"/>
+
+          <!-- Right candle shorter -->
+          <rect x="206" y="54" width="6" height="24" stroke-width="0.75" fill="rgba(255,250,240,.4)"/>
+          <path d="M209,54 Q207,49 209,44 Q211,49 209,54" stroke-width="0.75" fill="rgba(255,200,100,.25)"/>
+          <path d="M212,56 Q213,60 214,62" stroke-width="0.55"/>
+
+          <!-- FLORAL CENTERPIECE -->
+          <!-- Vase -->
+          <path d="M166,78 Q172,82 180,82 Q188,82 194,78 Q196,72 192,66 Q188,62 180,62 Q172,62 168,66 Q164,72 166,78" stroke-width="0.85"/>
+          <path d="M172,62 Q180,58 188,62" stroke-width="0.6"/>
+          <!-- Stems -->
+          <path d="M180,62 Q178,50 175,42" stroke-width="0.7"/>
+          <path d="M180,62 Q182,48 185,38" stroke-width="0.7"/>
+          <path d="M180,62 Q180,50 180,40" stroke-width="0.7"/>
+          <path d="M180,62 Q176,52 170,44" stroke-width="0.6"/>
+          <path d="M180,62 Q184,54 190,46" stroke-width="0.6"/>
+          <!-- Rose blooms -->
+          <circle cx="175" cy="40" r="6" stroke-width="0.8"/>
+          <path d="M175,40 m-4,0 Q173,36 175,34 Q177,36 179,40 Q177,44 175,46 Q173,44 171,40" stroke-width="0.5"/>
+          <path d="M175,40 Q176,37 175,34 Q174,37 175,40" stroke-width="0.4"/>
+          <circle cx="185" cy="36" r="5.5" stroke-width="0.8"/>
+          <path d="M185,36 m-3.5,0 Q183,32 185,30 Q187,32 188.5,36 Q187,40 185,42 Q183,40 181.5,36" stroke-width="0.5"/>
+          <circle cx="180" cy="38" r="4" stroke-width="0.75"/>
+          <!-- Leaves -->
+          <path d="M178,50 Q172,46 168,48 Q170,52 176,52" stroke-width="0.7" fill="rgba(80,120,60,.12)"/>
+          <path d="M182,52 Q188,48 192,50 Q190,54 184,54" stroke-width="0.7" fill="rgba(80,120,60,.12)"/>
+          <path d="M177,44 Q172,40 170,42 Q172,46 176,46" stroke-width="0.6" fill="rgba(80,120,60,.1)"/>
+          <!-- Small buds -->
+          <circle cx="170" cy="42" r="3" stroke-width="0.65"/>
+          <circle cx="190" cy="44" r="3" stroke-width="0.65"/>
+
+          <!-- Front chairs (suggesting seated guests) -->
+          <g stroke-width="0.65" opacity="0.6">
+            <path d="M62,118 Q62,130 62,138 Q74,138 74,130 Q74,122 72,118"/>
+            <path d="M62,128 Q68,126 74,128"/>
+            <path d="M62,138 L60,150"/><path d="M74,138 L76,150"/>
+            <path d="M60,150 L66,150"/><path d="M70,150 L76,150"/>
+            <!-- Chair back decorative spindles -->
+            <line x1="65" y1="118" x2="65" y2="128"/><line x1="68" y1="118" x2="68" y2="128"/><line x1="71" y1="118" x2="71" y2="128"/>
+          </g>
+          <g stroke-width="0.65" opacity="0.6">
+            <path d="M155,114 Q155,126 155,134 Q167,134 167,126 Q167,118 165,114"/>
+            <path d="M155,124 Q161,122 167,124"/>
+            <path d="M155,134 L153,146"/><path d="M167,134 L169,146"/>
+            <path d="M153,146 L159,146"/><path d="M163,146 L169,146"/>
+            <line x1="158" y1="114" x2="158" y2="124"/><line x1="161" y1="114" x2="161" y2="124"/><line x1="164" y1="114" x2="164" y2="124"/>
+          </g>
+          <g stroke-width="0.65" opacity="0.6">
+            <path d="M248,118 Q248,130 248,138 Q260,138 260,130 Q260,122 258,118"/>
+            <path d="M248,128 Q254,126 260,128"/>
+            <path d="M248,138 L246,150"/><path d="M260,138 L262,150"/>
+            <path d="M246,150 L252,150"/><path d="M256,150 L262,150"/>
+            <line x1="251" y1="118" x2="251" y2="128"/><line x1="254" y1="118" x2="254" y2="128"/><line x1="257" y1="118" x2="257" y2="128"/>
+          </g>
+
+          <!-- Napkin folded on plates -->
+          <path d="M84,90 Q90,85 96,90 Q92,93 90,96 Q88,93 84,90" stroke-width="0.55"/>
+          <path d="M174,86 Q180,81 186,86 Q182,89 180,92 Q178,89 174,86" stroke-width="0.55"/>
+          <path d="M264,90 Q270,85 276,90 Q272,93 270,96 Q268,93 264,90" stroke-width="0.55"/>
+
+        </g>
+      </svg>
+      <div style="height:clamp(18px,3vh,28px);"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ DRESS CODE ══ -->
+<section class="sec reveal">
+  <h2 class="sec-title up" style="font-size:clamp(30px,5vw,58px);">Dress Code</h2>
+
+  <!-- Dress Code Illustration -->
+  <svg viewBox="0 0 740 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:min(700px,94vw);margin:20px auto 28px;display:block;">
+  <defs>
+    <linearGradient id="gN" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%"   stop-color="#0d2048"/>
+      <stop offset="28%"  stop-color="#1b3870"/>
+      <stop offset="55%"  stop-color="#24428a"/>
+      <stop offset="78%"  stop-color="#1b3870"/>
+      <stop offset="100%" stop-color="#0a1a3e"/>
+    </linearGradient>
+    <linearGradient id="gN2" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%"   stop-color="#1b3870"/>
+      <stop offset="100%" stop-color="#0a1a3e"/>
+    </linearGradient>
+    <linearGradient id="gG" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%"   stop-color="#748696"/>
+      <stop offset="35%"  stop-color="#96aabb"/>
+      <stop offset="65%"  stop-color="#a8bccb"/>
+      <stop offset="100%" stop-color="#7a8ea0"/>
+    </linearGradient>
+    <linearGradient id="gGL" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%"   stop-color="#96aabb"/>
+      <stop offset="100%" stop-color="#6a7e8e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║   WOMAN 1 · blonde · slip   ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <!-- Back hair long blonde -->
+  <path d="M64,30 Q55,55 51,105 Q53,112 57,110 Q60,72 70,48 L78,23 L86,48 Q96,72 99,110 Q103,112 105,105 Q101,55 92,30 Q88,15 78,11 Q68,15 64,30Z" fill="#c49230"/>
+  <!-- Side hair strands -->
+  <path d="M58,35 Q50,60 48,100 Q50,106 53,104 Q55,72 63,48 Q62,40 58,35Z" fill="#b07e28"/>
+  <path d="M98,35 Q106,60 108,100 Q106,106 103,104 Q101,72 93,48 Q94,40 98,35Z" fill="#b07e28"/>
+  <!-- Head -->
+  <ellipse cx="78" cy="30" rx="14" ry="17" fill="#f2cc98"/>
+  <!-- Neck -->
+  <rect x="73" y="46" width="10" height="14" rx="2" fill="#ecc090"/>
+  <!-- Arms -->
+  <path d="M58,64 Q49,96 47,140 Q50,146 54,143 Q56,102 63,73Z" fill="#f2cc98"/>
+  <path d="M98,64 Q107,96 109,140 Q106,146 102,143 Q100,102 93,73Z" fill="#f2cc98"/>
+  <!-- Spaghetti straps -->
+  <path d="M70,61 L67,76" stroke="#1b3870" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <path d="M86,61 L89,76" stroke="#1b3870" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <!-- Dress body V-neck slip -->
+  <path d="M60,63 Q57,82 56,105 Q55,128 56,148 Q57,162 59,170 L97,170 Q99,162 100,148 Q101,128 100,105 Q99,82 96,63 L89,61 L89,76 Q78,93 67,76 L67,61Z" fill="url(#gN)"/>
+  <!-- V-neck skin -->
+  <path d="M67,61 L67,76 Q78,95 89,76 L89,61 Q84,59 78,59 Q72,59 67,61Z" fill="#ecc090"/>
+  <!-- Skirt bias-cut floor length -->
+  <path d="M59,170 Q51,210 43,256 Q37,298 34,378 L122,378 Q119,298 113,256 Q105,210 97,170Z" fill="url(#gN)"/>
+  <!-- Silk sheen lines -->
+  <path d="M73,68 Q70,132 67,202 Q64,272 62,358" stroke="#2b4f90" stroke-width="0.8" fill="none" opacity="0.55"/>
+  <path d="M79,68 Q79,132 79,202 Q79,272 79,358" stroke="#1a3a6c" stroke-width="0.6" fill="none" opacity="0.38"/>
+  <path d="M85,70 Q88,134 91,204 Q93,274 95,358" stroke="#0e2248" stroke-width="0.7" fill="none" opacity="0.3"/>
+
+  <!-- ╔═══════════════════════════════════╗ -->
+  <!-- ║  WOMAN 2 · dark curls · strapless ║ -->
+  <!-- ╚═══════════════════════════════════╝ -->
+  <!-- Curly hair mass (wide, voluminous) -->
+  <path d="M153,30 Q146,20 150,12 Q158,6 168,8 Q172,4 180,4 Q188,4 192,8 Q202,6 210,12 Q214,20 207,30 Q213,42 210,58 Q208,78 203,112 Q199,116 195,113 Q194,82 192,52 Q189,32 180,27 Q171,32 168,52 Q166,82 165,113 Q161,116 157,112 Q152,78 150,58 Q147,42 153,30Z" fill="#1a0e08"/>
+  <!-- Curl texture and volume bumps -->
+  <path d="M155,32 Q148,46 150,62 Q152,70 150,80" stroke="#2e1e10" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <path d="M205,32 Q212,46 210,62 Q208,70 210,80" stroke="#2e1e10" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <path d="M162,16 Q157,26 160,38" stroke="#2e1e10" stroke-width="1.4" fill="none" opacity="0.5"/>
+  <path d="M198,16 Q203,26 200,38" stroke="#2e1e10" stroke-width="1.4" fill="none" opacity="0.5"/>
+  <!-- Curl spirals -->
+  <path d="M155,50 Q150,57 155,63 Q160,57 155,50" stroke="#2e1e10" stroke-width="1" fill="none" opacity="0.7"/>
+  <path d="M204,50 Q199,57 204,63 Q209,57 204,50" stroke="#2e1e10" stroke-width="1" fill="none" opacity="0.7"/>
+  <path d="M150,68 Q145,76 150,82 Q155,76 150,68" stroke="#2e1e10" stroke-width="1" fill="none" opacity="0.6"/>
+  <path d="M210,68 Q205,76 210,82 Q215,76 210,68" stroke="#2e1e10" stroke-width="1" fill="none" opacity="0.6"/>
+  <!-- Head (dark skin) -->
+  <ellipse cx="180" cy="30" rx="14" ry="17" fill="#9a5c30"/>
+  <!-- Neck -->
+  <rect x="175" y="46" width="10" height="14" rx="2" fill="#8c5228"/>
+  <!-- Choker necklace detail -->
+  <rect x="173" y="48" width="14" height="5" rx="2.5" fill="#1b3870"/>
+  <!-- Arms darker skin -->
+  <path d="M158,64 Q149,96 147,140 Q150,146 154,143 Q156,102 164,73Z" fill="#9a5c30"/>
+  <path d="M202,64 Q211,96 213,140 Q210,146 206,143 Q204,102 196,73Z" fill="#9a5c30"/>
+  <!-- Strapless dress body -->
+  <path d="M155,63 Q152,84 151,108 Q150,130 151,150 Q152,164 154,172 L206,172 Q208,164 209,150 Q210,130 209,108 Q208,84 205,63Z" fill="url(#gN)"/>
+  <!-- Strapless top edge highlight -->
+  <line x1="155" y1="63" x2="205" y2="63" stroke="#2b4f90" stroke-width="1" opacity="0.8"/>
+  <!-- Skirt -->
+  <path d="M154,172 Q146,210 139,256 Q132,297 129,378 L231,378 Q228,297 221,256 Q214,210 206,172Z" fill="url(#gN)"/>
+  <!-- Silk folds -->
+  <path d="M173,68 Q170,132 167,202 Q164,272 162,358" stroke="#2b4f90" stroke-width="0.8" fill="none" opacity="0.55"/>
+  <path d="M180,67 Q180,132 180,202 Q180,272 180,358" stroke="#1a3a6c" stroke-width="0.6" fill="none" opacity="0.38"/>
+
+  <!-- ╔════════════════════════════════════╗ -->
+  <!-- ║  WOMAN 3 · dark straight · ruffle  ║ -->
+  <!-- ╚════════════════════════════════════╝ -->
+  <!-- Long straight dark hair (behind) -->
+  <path d="M251,28 Q244,50 240,95 Q238,138 238,198 Q240,204 244,202 Q246,150 249,100 Q252,65 260,44 L268,21 L276,44 Q284,65 287,100 Q290,150 292,202 Q296,204 298,198 Q298,138 296,95 Q292,50 285,28 Q281,14 268,10 Q255,14 251,28Z" fill="#160c06"/>
+  <!-- Hair shine -->
+  <path d="M263,18 Q261,80 259,160 Q257,232 257,302" stroke="#2a1808" stroke-width="1.4" fill="none" opacity="0.5"/>
+  <path d="M272,18 Q271,80 270,160 Q269,232 269,302" stroke="#2a1808" stroke-width="1" fill="none" opacity="0.35"/>
+  <!-- Head -->
+  <ellipse cx="268" cy="30" rx="14" ry="17" fill="#eeca90"/>
+  <!-- Neck -->
+  <rect x="263" y="46" width="10" height="14" rx="2" fill="#e8c088"/>
+  <!-- Arms -->
+  <path d="M250,62 Q242,94 240,138 Q243,144 247,141 Q249,100 256,71Z" fill="#eeca90"/>
+  <path d="M286,62 Q294,94 296,138 Q293,144 289,141 Q287,100 280,71Z" fill="#eeca90"/>
+  <!-- Halter neck strap -->
+  <path d="M263,61 Q262,54 268,48 Q274,54 273,61" stroke="#1b3870" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- Bodice -->
+  <path d="M250,63 Q248,82 247,103 Q246,122 247,142 Q248,157 250,168 L286,168 Q288,157 289,142 Q290,122 289,103 Q288,82 286,63 Q280,61 273,61 L268,50 L263,61 Q256,61 250,63Z" fill="url(#gN)"/>
+  <!-- RUFFLE TIERS -->
+  <!-- Tier 1 -->
+  <path d="M247,170 Q253,162 260,170 Q265,163 268,170 Q271,163 276,170 Q283,162 289,170 Q293,180 290,190 Q284,183 278,190 Q273,182 268,190 Q263,182 258,190 Q251,183 245,190 Q242,180 247,170Z" fill="url(#gN)"/>
+  <!-- Tier 2 -->
+  <path d="M242,195 Q249,186 257,195 Q262,186 268,195 Q274,186 279,195 Q287,186 294,195 Q299,208 295,218 Q287,210 280,218 Q274,210 268,218 Q262,210 256,218 Q248,210 241,218 Q237,208 242,195Z" fill="url(#gN)"/>
+  <!-- Tier 3 -->
+  <path d="M237,223 Q245,213 254,223 Q260,213 268,223 Q276,213 282,223 Q291,213 299,223 Q305,238 301,250 Q291,241 283,250 Q276,241 268,250 Q260,241 253,250 Q244,241 235,250 Q231,238 237,223Z" fill="url(#gN)"/>
+  <!-- Tier 4 -->
+  <path d="M231,255 Q241,244 251,255 Q258,244 268,255 Q278,244 285,255 Q295,244 305,255 Q312,273 307,285 Q296,275 286,286 Q278,275 268,286 Q258,275 250,286 Q239,275 229,285 Q224,273 231,255Z" fill="url(#gN)"/>
+  <!-- Tier 5 (wide floor sweep) -->
+  <path d="M225,290 Q236,278 248,292 Q256,278 268,292 Q280,278 288,292 Q300,278 311,290 Q320,312 315,326 Q302,314 290,328 Q280,314 268,328 Q256,314 246,328 Q232,314 221,326 Q216,312 225,290Z" fill="url(#gN)"/>
+  <!-- Floor hem -->
+  <path d="M218,330 Q236,318 250,334 Q258,318 268,334 Q278,318 286,334 Q300,318 318,330 L320,378 L216,378Z" fill="url(#gN)"/>
+  <!-- Ruffle fold sheen lines -->
+  <path d="M262,170 Q258,200 255,240 Q252,280 250,330" stroke="#2b4f90" stroke-width="0.6" fill="none" opacity="0.5"/>
+  <path d="M274,170 Q278,200 281,240 Q284,280 286,330" stroke="#2b4f90" stroke-width="0.6" fill="none" opacity="0.5"/>
+
+  <!-- ╔══════════════════════════════╗ -->
+  <!-- ║  MAN 1 · blonde · grey suit  ║ -->
+  <!-- ╚══════════════════════════════╝ -->
+  <!-- Short blonde hair -->
+  <path d="M426,28 Q424,18 428,11 Q434,7 440,7 Q446,7 452,11 Q456,18 454,28 Q450,22 444,19 Q440,17 436,19 Q430,22 426,28Z" fill="#c8a030"/>
+  <path d="M425,30 Q420,22 422,14" stroke="#b08a22" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <path d="M455,30 Q460,22 458,14" stroke="#b08a22" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <!-- Head -->
+  <ellipse cx="440" cy="30" rx="15" ry="18" fill="#f0c898"/>
+  <!-- Ear -->
+  <path d="M425,30 Q421,34 422,38 Q424,40 426,37" fill="#e8b880" stroke="#d0a070" stroke-width="0.7"/>
+  <path d="M455,30 Q459,34 458,38 Q456,40 454,37" fill="#e8b880" stroke="#d0a070" stroke-width="0.7"/>
+  <!-- Neck -->
+  <rect x="434" y="47" width="12" height="13" rx="2" fill="#f0c898"/>
+  <!-- White shirt + collar -->
+  <path d="M433,59 L435,72 L440,70 L445,72 L447,59" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <path d="M433,59 L437,53 L440,57 L443,53 L447,59" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <!-- Grey suit jacket body -->
+  <path d="M412,62 Q409,84 408,112 Q406,140 406,162 Q406,174 408,182 L472,182 Q474,174 474,162 Q474,140 472,112 Q471,84 468,62 L455,60 Q451,72 440,74 Q429,72 425,60Z" fill="url(#gG)"/>
+  <!-- Lapels (white shirt showing through) -->
+  <path d="M425,60 L419,84 L428,92 L440,74" fill="#f0f0f0" stroke="#c4d0da" stroke-width="0.6"/>
+  <path d="M455,60 L461,84 L452,92 L440,74" fill="#f0f0f0" stroke="#c4d0da" stroke-width="0.6"/>
+  <!-- Jacket pocket (left breast) -->
+  <path d="M456,82 L458,92 L464,92 L465,82" stroke="#8090a0" stroke-width="0.7" fill="rgba(150,170,185,0.3)"/>
+  <!-- Suit buttons -->
+  <circle cx="440" cy="118" r="2.2" fill="#7a8e9e"/>
+  <circle cx="440" cy="130" r="2.2" fill="#7a8e9e"/>
+  <circle cx="440" cy="142" r="2.2" fill="#7a8e9e"/>
+  <!-- Suit seam lines -->
+  <path d="M428,64 Q426,110 426,160" stroke="#8090a0" stroke-width="0.5" fill="none" opacity="0.6"/>
+  <path d="M452,64 Q454,110 454,160" stroke="#8090a0" stroke-width="0.5" fill="none" opacity="0.6"/>
+  <!-- Navy TIE -->
+  <path d="M437,72 L435,92 L437,124 L440,130 L443,124 L445,92 L443,72 Q441,75 440,77 Q439,75 437,72Z" fill="#1b3870"/>
+  <path d="M436,66 L434,72 Q437,72 440,77 Q443,72 446,72 L444,66 Q441,64 440,64 Q439,64 436,66Z" fill="#1b3870"/>
+  <!-- Tie highlight -->
+  <path d="M439,76 Q439,100 439,122" stroke="#2b4f90" stroke-width="0.5" fill="none" opacity="0.7"/>
+  <!-- Jacket arms -->
+  <path d="M408,68 Q401,102 399,148 Q400,154 404,152 Q406,116 412,82Z" fill="url(#gG)"/>
+  <path d="M472,68 Q479,102 481,148 Q480,154 476,152 Q474,116 468,82Z" fill="url(#gG)"/>
+  <!-- White shirt cuffs -->
+  <rect x="396" y="147" width="9" height="9" rx="2" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <rect x="475" y="147" width="9" height="9" rx="2" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <!-- Hands -->
+  <ellipse cx="400" cy="161" rx="5.5" ry="6" fill="#f0c898"/>
+  <ellipse cx="480" cy="161" rx="5.5" ry="6" fill="#f0c898"/>
+  <!-- Pants -->
+  <path d="M410,182 Q406,224 404,270 Q402,316 400,372 L420,372 L430,222 L440,218 L450,222 L460,372 L480,372 Q478,316 476,270 Q474,224 470,182Z" fill="url(#gGL)"/>
+  <!-- Pant crease -->
+  <line x1="410" y1="182" x2="404" y2="368" stroke="#6a7e8e" stroke-width="0.5" opacity="0.5"/>
+  <line x1="470" y1="182" x2="476" y2="368" stroke="#6a7e8e" stroke-width="0.5" opacity="0.5"/>
+  <!-- White sneakers L -->
+  <path d="M396,368 Q388,372 387,378 Q390,383 404,383 Q416,383 419,376 Q418,370 416,366 Q408,365 396,368Z" fill="#f0f0f0" stroke="#cccccc" stroke-width="0.8"/>
+  <path d="M390,374 Q400,371 412,374" stroke="#bbbbbb" stroke-width="0.6" fill="none"/>
+  <!-- Sneaker sole line -->
+  <path d="M387,380 L419,379" stroke="#c0c0c0" stroke-width="1" opacity="0.6"/>
+  <!-- White sneakers R -->
+  <path d="M464,368 Q460,370 461,376 Q464,383 476,383 Q490,383 493,378 Q492,372 484,368 Q476,365 464,368Z" fill="#f0f0f0" stroke="#cccccc" stroke-width="0.8"/>
+  <path d="M464,374 Q474,371 488,374" stroke="#bbbbbb" stroke-width="0.6" fill="none"/>
+  <path d="M461,380 L493,379" stroke="#c0c0c0" stroke-width="1" opacity="0.6"/>
+
+  <!-- ╔═════════════════════════════╗ -->
+  <!-- ║  MAN 2 · dark · grey suit   ║ -->
+  <!-- ╚═════════════════════════════╝ -->
+  <!-- Short dark hair -->
+  <path d="M534,27 Q532,17 536,10 Q542,6 548,6 Q554,6 560,10 Q564,17 562,27 Q558,20 552,17 Q548,15 544,17 Q538,20 534,27Z" fill="#1a1008"/>
+  <path d="M533,30 Q528,22 530,12" stroke="#2a1e0e" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M563,30 Q568,22 566,12" stroke="#2a1e0e" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <!-- Head -->
+  <ellipse cx="548" cy="30" rx="15" ry="18" fill="#eec088"/>
+  <!-- Ear -->
+  <path d="M533,30 Q529,34 530,38 Q532,40 534,37" fill="#e0b070" stroke="#c89858" stroke-width="0.7"/>
+  <path d="M563,30 Q567,34 566,38 Q564,40 562,37" fill="#e0b070" stroke="#c89858" stroke-width="0.7"/>
+  <!-- Neck -->
+  <rect x="542" y="47" width="12" height="13" rx="2" fill="#eec088"/>
+  <!-- White shirt + collar -->
+  <path d="M541,59 L543,72 L548,70 L553,72 L555,59" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <path d="M541,59 L545,53 L548,57 L551,53 L555,59" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <!-- Grey suit jacket body -->
+  <path d="M520,62 Q517,84 516,112 Q514,140 514,162 Q514,174 516,182 L580,182 Q582,174 582,162 Q582,140 580,112 Q579,84 576,62 L563,60 Q559,72 548,74 Q537,72 533,60Z" fill="url(#gG)"/>
+  <!-- Lapels -->
+  <path d="M533,60 L527,84 L536,92 L548,74" fill="#f0f0f0" stroke="#c4d0da" stroke-width="0.6"/>
+  <path d="M563,60 L569,84 L560,92 L548,74" fill="#f0f0f0" stroke="#c4d0da" stroke-width="0.6"/>
+  <!-- Jacket pocket -->
+  <path d="M564,82 L566,92 L572,92 L573,82" stroke="#8090a0" stroke-width="0.7" fill="rgba(150,170,185,0.3)"/>
+  <!-- Suit buttons -->
+  <circle cx="548" cy="118" r="2.2" fill="#7a8e9e"/>
+  <circle cx="548" cy="130" r="2.2" fill="#7a8e9e"/>
+  <circle cx="548" cy="142" r="2.2" fill="#7a8e9e"/>
+  <!-- Seam lines -->
+  <path d="M536,64 Q534,110 534,160" stroke="#8090a0" stroke-width="0.5" fill="none" opacity="0.6"/>
+  <path d="M560,64 Q562,110 562,160" stroke="#8090a0" stroke-width="0.5" fill="none" opacity="0.6"/>
+  <!-- Navy TIE -->
+  <path d="M545,72 L543,92 L545,124 L548,130 L551,124 L553,92 L551,72 Q549,75 548,77 Q547,75 545,72Z" fill="#1b3870"/>
+  <path d="M544,66 L542,72 Q545,72 548,77 Q551,72 554,72 L552,66 Q549,64 548,64 Q547,64 544,66Z" fill="#1b3870"/>
+  <path d="M547,76 Q547,100 547,122" stroke="#2b4f90" stroke-width="0.5" fill="none" opacity="0.7"/>
+  <!-- Arms -->
+  <path d="M516,68 Q509,102 507,148 Q508,154 512,152 Q514,116 520,82Z" fill="url(#gG)"/>
+  <path d="M580,68 Q587,102 589,148 Q588,154 584,152 Q582,116 576,82Z" fill="url(#gG)"/>
+  <!-- Cuffs -->
+  <rect x="504" y="147" width="9" height="9" rx="2" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <rect x="583" y="147" width="9" height="9" rx="2" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <!-- Hands (in pockets suggestion) -->
+  <ellipse cx="508" cy="161" rx="5.5" ry="6" fill="#eec088"/>
+  <ellipse cx="588" cy="161" rx="5.5" ry="6" fill="#eec088"/>
+  <!-- Pants -->
+  <path d="M518,182 Q514,224 512,270 Q510,316 508,372 L528,372 L538,222 L548,218 L558,222 L568,372 L588,372 Q586,316 584,270 Q582,224 578,182Z" fill="url(#gGL)"/>
+  <line x1="518" y1="182" x2="512" y2="368" stroke="#6a7e8e" stroke-width="0.5" opacity="0.5"/>
+  <line x1="578" y1="182" x2="584" y2="368" stroke="#6a7e8e" stroke-width="0.5" opacity="0.5"/>
+  <!-- White sneakers L -->
+  <path d="M504,368 Q496,372 495,378 Q498,383 512,383 Q524,383 527,376 Q526,370 524,366 Q516,365 504,368Z" fill="#f0f0f0" stroke="#cccccc" stroke-width="0.8"/>
+  <path d="M498,374 Q508,371 520,374" stroke="#bbbbbb" stroke-width="0.6" fill="none"/>
+  <path d="M495,380 L527,379" stroke="#c0c0c0" stroke-width="1" opacity="0.6"/>
+  <!-- White sneakers R -->
+  <path d="M572,368 Q568,370 569,376 Q572,383 584,383 Q598,383 601,378 Q600,372 592,368 Q584,365 572,368Z" fill="#f0f0f0" stroke="#cccccc" stroke-width="0.8"/>
+  <path d="M572,374 Q582,371 596,374" stroke="#bbbbbb" stroke-width="0.6" fill="none"/>
+  <path d="M569,380 L601,379" stroke="#c0c0c0" stroke-width="1" opacity="0.6"/>
+
+  <!-- ╔═══════════════════════════════════╗ -->
+  <!-- ║  MAN 3 · brown wavy · pocket sq   ║ -->
+  <!-- ╚═══════════════════════════════════╝ -->
+  <!-- Brown wavy hair (slightly longer) -->
+  <path d="M641,28 Q639,17 643,10 Q649,6 655,6 Q661,6 667,10 Q671,17 669,28 Q666,20 662,17 Q658,14 655,14 Q652,14 648,17 Q644,20 641,28Z" fill="#6a3818"/>
+  <!-- Wavy texture -->
+  <path d="M640,30 Q635,22 637,13" stroke="#4e2810" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <path d="M640,32 Q634,26 635,18 Q638,12 643,10" stroke="#5a3015" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M670,30 Q675,22 673,13" stroke="#4e2810" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <path d="M670,32 Q676,26 675,18 Q672,12 667,10" stroke="#5a3015" stroke-width="1" fill="none" opacity="0.5"/>
+  <!-- Slight wave on side -->
+  <path d="M638,28 Q634,34 636,40 Q638,35 641,32" stroke="#5a3015" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M672,28 Q676,34 674,40 Q672,35 669,32" stroke="#5a3015" stroke-width="1" fill="none" opacity="0.5"/>
+  <!-- Head -->
+  <ellipse cx="655" cy="30" rx="15" ry="18" fill="#eec890"/>
+  <!-- Ear -->
+  <path d="M640,30 Q636,34 637,38 Q639,40 641,37" fill="#e0b870" stroke="#c8a060" stroke-width="0.7"/>
+  <path d="M670,30 Q674,34 673,38 Q671,40 669,37" fill="#e0b870" stroke="#c8a060" stroke-width="0.7"/>
+  <!-- Neck -->
+  <rect x="649" y="47" width="12" height="13" rx="2" fill="#eec890"/>
+  <!-- White shirt + collar -->
+  <path d="M648,59 L650,72 L655,70 L660,72 L662,59" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <path d="M648,59 L652,53 L655,57 L658,53 L662,59" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <!-- Grey suit jacket body -->
+  <path d="M627,62 Q624,84 623,112 Q621,140 621,162 Q621,174 623,182 L687,182 Q689,174 689,162 Q689,140 687,112 Q686,84 683,62 L670,60 Q666,72 655,74 Q644,72 640,60Z" fill="url(#gG)"/>
+  <!-- Lapels -->
+  <path d="M640,60 L634,84 L643,92 L655,74" fill="#f0f0f0" stroke="#c4d0da" stroke-width="0.6"/>
+  <path d="M670,60 L676,84 L667,92 L655,74" fill="#f0f0f0" stroke="#c4d0da" stroke-width="0.6"/>
+  <!-- POCKET SQUARE (distinctive) -->
+  <path d="M671,78 L671,90 L680,90 L681,80" stroke="#8090a0" stroke-width="0.7" fill="rgba(150,170,185,0.2)"/>
+  <path d="M671,78 L674,74 L677,78 L680,74 L681,78" fill="#1b3870" stroke="#1b3870" stroke-width="0.5"/>
+  <!-- Suit buttons -->
+  <circle cx="655" cy="118" r="2.2" fill="#7a8e9e"/>
+  <circle cx="655" cy="130" r="2.2" fill="#7a8e9e"/>
+  <circle cx="655" cy="142" r="2.2" fill="#7a8e9e"/>
+  <!-- Seam lines -->
+  <path d="M643,64 Q641,110 641,160" stroke="#8090a0" stroke-width="0.5" fill="none" opacity="0.6"/>
+  <path d="M667,64 Q669,110 669,160" stroke="#8090a0" stroke-width="0.5" fill="none" opacity="0.6"/>
+  <!-- Navy TIE -->
+  <path d="M652,72 L650,92 L652,124 L655,130 L658,124 L660,92 L658,72 Q656,75 655,77 Q654,75 652,72Z" fill="#1b3870"/>
+  <path d="M651,66 L649,72 Q652,72 655,77 Q658,72 661,72 L659,66 Q656,64 655,64 Q654,64 651,66Z" fill="#1b3870"/>
+  <path d="M654,76 Q654,100 654,122" stroke="#2b4f90" stroke-width="0.5" fill="none" opacity="0.7"/>
+  <!-- Arms -->
+  <path d="M623,68 Q616,102 614,148 Q615,154 619,152 Q621,116 627,82Z" fill="url(#gG)"/>
+  <path d="M687,68 Q694,102 696,148 Q695,154 691,152 Q689,116 683,82Z" fill="url(#gG)"/>
+  <!-- Cuffs -->
+  <rect x="611" y="147" width="9" height="9" rx="2" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <rect x="690" y="147" width="9" height="9" rx="2" fill="#f6f6f6" stroke="#d8d8d8" stroke-width="0.5"/>
+  <!-- Hands -->
+  <ellipse cx="615" cy="161" rx="5.5" ry="6" fill="#eec890"/>
+  <ellipse cx="695" cy="161" rx="5.5" ry="6" fill="#eec890"/>
+  <!-- Pants -->
+  <path d="M625,182 Q621,224 619,270 Q617,316 615,372 L635,372 L645,222 L655,218 L665,222 L675,372 L695,372 Q693,316 691,270 Q689,224 685,182Z" fill="url(#gGL)"/>
+  <line x1="625" y1="182" x2="619" y2="368" stroke="#6a7e8e" stroke-width="0.5" opacity="0.5"/>
+  <line x1="685" y1="182" x2="691" y2="368" stroke="#6a7e8e" stroke-width="0.5" opacity="0.5"/>
+  <!-- White sneakers L -->
+  <path d="M611,368 Q603,372 602,378 Q605,383 619,383 Q631,383 634,376 Q633,370 631,366 Q623,365 611,368Z" fill="#f0f0f0" stroke="#cccccc" stroke-width="0.8"/>
+  <path d="M605,374 Q615,371 627,374" stroke="#bbbbbb" stroke-width="0.6" fill="none"/>
+  <path d="M602,380 L634,379" stroke="#c0c0c0" stroke-width="1" opacity="0.6"/>
+  <!-- White sneakers R -->
+  <path d="M679,368 Q675,370 676,376 Q679,383 691,383 Q705,383 708,378 Q707,372 699,368 Q691,365 679,368Z" fill="#f0f0f0" stroke="#cccccc" stroke-width="0.8"/>
+  <path d="M679,374 Q689,371 703,374" stroke="#bbbbbb" stroke-width="0.6" fill="none"/>
+  <path d="M676,380 L708,379" stroke="#c0c0c0" stroke-width="1" opacity="0.6"/>
+
+  </svg>
+
+  <p class="body-p" style="margin-bottom:18px;">We invite you to dress elegantly and formally to celebrate this special day with us.</p>
+  <p class="dress-attire">Formal Attire</p>
+  <p class="no-white">Please avoid wearing white</p>
+</section>
+
+
+<!-- ══ GIFTS ══ -->
+<section class="sec reveal">
+  <span class="sec-lbl">Wedding Registry</span>
+
+  <!-- PREMIUM VINTAGE CAR ILLUSTRATION -->
+  <svg viewBox="0 0 310 150" xmlns="http://www.w3.org/2000/svg" style="max-width:min(310px,80vw);margin:18px auto;display:block;">
+    <g fill="none" stroke="#8b2020" stroke-linecap="round" stroke-linejoin="round">
+
+      <!-- ══ CAR BODY ══ -->
+      <!-- Main body silhouette -->
+      <path d="M24,88 L24,68 Q46,40 76,32 L198,32 Q228,32 252,68 L252,88 Z" stroke-width="1.1"/>
+      <!-- Body side detail line -->
+      <path d="M28,76 Q100,68 180,70 Q220,72 248,82" stroke-width="0.5"/>
+      <!-- Body crease line (character line) -->
+      <path d="M30,64 Q80,56 160,58 Q210,60 248,72" stroke-width="0.45" opacity="0.7"/>
+
+      <!-- Roof & cabin -->
+      <path d="M76,32 Q88,14 108,10 L178,10 Q198,14 198,32" stroke-width="1.1"/>
+      <!-- Roof curve detail -->
+      <path d="M80,32 Q90,18 108,14 L178,14 Q196,18 196,32" stroke-width="0.5" opacity="0.6"/>
+
+      <!-- ══ WINDOWS ══ -->
+      <!-- Left window -->
+      <path d="M82,32 L88,12 L120,12 L122,32 Z" stroke-width="0.9" fill="rgba(200,230,250,.15)"/>
+      <!-- Window frame line -->
+      <path d="M86,28 Q90,16 112,16 L116,28" stroke-width="0.5"/>
+      <!-- Center post -->
+      <line x1="122" y1="12" x2="122" y2="32" stroke-width="0.8"/>
+      <!-- Right window -->
+      <path d="M122,32 L122,12 L164,12 L166,32 Z" stroke-width="0.9" fill="rgba(200,230,250,.15)"/>
+      <!-- Window cross bars -->
+      <line x1="122" y1="22" x2="166" y2="22" stroke-width="0.4"/>
+      <!-- Rear window -->
+      <path d="M166,32 L168,12 L188,16 L192,32 Z" stroke-width="0.85" fill="rgba(200,230,250,.12)"/>
+      <!-- Window reflection highlight -->
+      <path d="M86,16 Q92,20 90,28" stroke-width="0.4"/>
+      <path d="M128,14 Q134,18 132,28" stroke-width="0.4"/>
+
+      <!-- ══ WHEELS ══ -->
+      <!-- Front wheel -->
+      <circle cx="198" cy="94" r="25" stroke-width="1.1"/>
+      <circle cx="198" cy="94" r="18" stroke-width="0.7"/>
+      <!-- Tire tread -->
+      <circle cx="198" cy="94" r="22" stroke-width="0.4" stroke-dasharray="4,3"/>
+      <!-- Hub cap -->
+      <circle cx="198" cy="94" r="10" stroke-width="0.8" fill="rgba(122,32,32,.06)"/>
+      <circle cx="198" cy="94" r="5" stroke-width="0.7"/>
+      <!-- Spokes -->
+      <line x1="198" y1="76" x2="198" y2="112" stroke-width="0.75"/>
+      <line x1="180" y1="94" x2="216" y2="94" stroke-width="0.75"/>
+      <line x1="185" y1="81" x2="211" y2="107" stroke-width="0.75"/>
+      <line x1="211" y1="81" x2="185" y2="107" stroke-width="0.75"/>
+
+      <!-- Rear wheel -->
+      <circle cx="76" cy="94" r="25" stroke-width="1.1"/>
+      <circle cx="76" cy="94" r="18" stroke-width="0.7"/>
+      <circle cx="76" cy="94" r="22" stroke-width="0.4" stroke-dasharray="4,3"/>
+      <circle cx="76" cy="94" r="10" stroke-width="0.8" fill="rgba(122,32,32,.06)"/>
+      <circle cx="76" cy="94" r="5" stroke-width="0.7"/>
+      <line x1="76" y1="76" x2="76" y2="112" stroke-width="0.75"/>
+      <line x1="58" y1="94" x2="94" y2="94" stroke-width="0.75"/>
+      <line x1="63" y1="81" x2="89" y2="107" stroke-width="0.75"/>
+      <line x1="89" y1="81" x2="63" y2="107" stroke-width="0.75"/>
+      <!-- Wheel arch highlight -->
+      <path d="M51,80 Q76,62 101,80" stroke-width="0.45" opacity="0.5"/>
+      <path d="M173,80 Q198,62 223,80" stroke-width="0.45" opacity="0.5"/>
+
+      <!-- ══ HEADLIGHTS & DETAILS ══ -->
+      <!-- Front headlight -->
+      <ellipse cx="250" cy="72" rx="7" ry="9" stroke-width="0.9"/>
+      <ellipse cx="250" cy="72" rx="4" ry="5.5" stroke-width="0.6"/>
+      <!-- Headlight lens lines -->
+      <line x1="247" y1="68" x2="253" y2="68" stroke-width="0.4"/>
+      <line x1="246" y1="72" x2="254" y2="72" stroke-width="0.4"/>
+      <!-- Rear light -->
+      <ellipse cx="24" cy="74" rx="5" ry="7" stroke-width="0.85"/>
+      <ellipse cx="24" cy="74" rx="3" ry="4.5" stroke-width="0.6"/>
+
+      <!-- Front grille -->
+      <path d="M252,68 Q260,68 264,72 Q260,80 252,82" stroke-width="0.8"/>
+      <path d="M258,70 L264,70" stroke-width="0.5"/>
+      <path d="M260,73 L264,73" stroke-width="0.5"/>
+      <path d="M258,76 L264,76" stroke-width="0.5"/>
+      <!-- Front bumper -->
+      <path d="M248,88 L268,88 Q274,88 274,84 Q274,80 268,80 L252,80" stroke-width="0.9"/>
+      <!-- Rear bumper -->
+      <path d="M24,88 L6,88 Q0,88 0,84 Q0,80 6,80 L22,80" stroke-width="0.9"/>
+
+      <!-- Running board -->
+      <path d="M28,88 L248,88 Q250,86 250,84 L28,84 Q26,84 24,86 Z" stroke-width="0.65" fill="rgba(122,32,32,.05)"/>
+
+      <!-- Hood ornament -->
+      <line x1="262" y1="38" x2="262" y2="30" stroke-width="0.8"/>
+      <path d="M259,30 Q262,26 265,30" stroke-width="0.7"/>
+      <circle cx="262" cy="30" r="2" stroke-width="0.6"/>
+
+      <!-- Door handle -->
+      <path d="M148,60 Q154,58 158,62" stroke-width="0.8"/>
+      <!-- Door seam -->
+      <line x1="140" y1="34" x2="138" y2="88" stroke-width="0.5" opacity="0.5"/>
+
+      <!-- ══ CANS ON RIBBON ══ -->
+      <!-- Ribbon from back bumper -->
+      <path d="M6,88 Q0,92 0,96" stroke-width="0.7"/>
+      <path d="M4,90 Q-4,94 -4,100" stroke-width="0.5" opacity="0.6"/>
+      <!-- Can 1 -->
+      <rect x="-14" y="96" width="10" height="14" rx="1.5" stroke-width="0.8"/>
+      <line x1="-14" y1="100" x2="-4" y2="100" stroke-width="0.5"/>
+      <line x1="-14" y1="104" x2="-4" y2="104" stroke-width="0.4"/>
+      <!-- Can 2 -->
+      <path d="M0,96 Q-2,100 -2,106" stroke-width="0.65"/>
+      <rect x="-12" y="112" width="10" height="14" rx="1.5" stroke-width="0.8"/>
+      <line x1="-12" y1="116" x2="-2" y2="116" stroke-width="0.5"/>
+      <!-- Can 3 -->
+      <path d="M4,94 Q8,99 6,106" stroke-width="0.65"/>
+      <rect x="-2" y="108" width="10" height="12" rx="1.5" stroke-width="0.8"/>
+
+      <!-- ══ JUST MARRIED SIGN ══ -->
+      <rect x="14" y="46" width="36" height="16" rx="2" stroke-width="0.85" fill="rgba(245,240,230,.6)"/>
+      <text x="32" y="56" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="5.5" fill="#8b2020" font-style="italic">Just Married</text>
+      <!-- Sign ribbon attachment -->
+      <line x1="14" y1="54" x2="8" y2="62" stroke-width="0.6"/>
+      <line x1="50" y1="54" x2="54" y2="62" stroke-width="0.6"/>
+
+      <!-- ══ FLOWERS ON CAR ══ -->
+      <!-- Hood flowers -->
+      <circle cx="240" cy="34" r="5" stroke-width="0.7"/>
+      <circle cx="240" cy="34" r="3" stroke-width="0.5"/>
+      <path d="M237,30 Q240,27 243,30 Q240,33 237,30" stroke-width="0.5"/>
+      <circle cx="230" cy="36" r="4" stroke-width="0.7"/>
+      <circle cx="252" cy="36" r="4" stroke-width="0.7"/>
+      <!-- Leaf sprigs -->
+      <path d="M235,34 Q230,30 228,32 Q230,36 235,34" stroke-width="0.6" fill="rgba(80,120,50,.15)"/>
+      <path d="M245,34 Q250,30 252,32 Q250,36 245,34" stroke-width="0.6" fill="rgba(80,120,50,.15)"/>
+
+      <!-- Shadow under car -->
+      <path d="M28,120 Q140,125 248,120" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.35"/>
+
+    </g>
+  </svg>
+
+  <h2 class="sec-title up" style="font-size:clamp(30px,5.5vw,62px);">Gifts</h2>
+  <p class="body-p" style="margin-bottom:20px;">Your presence is the best gift we could receive. However, if you wish to contribute to our new life together, you can do so via bank transfer.</p>
+  <p class="gifts-love">With all our love</p>
+  <div class="divider"></div>
+  <span class="sec-lbl">Bank Details</span>
+  <div class="bank-box">
+    <p class="bank-ln">ACCOUNT HOLDER: SAM &amp; SOFIA</p>
+    <p class="bank-ln">IBAN: ES00 0000 0000 0000 0000 0000</p>
+    <p class="bank-ln">REFERENCE: Sam &amp; Sofia Wedding</p>
+  </div>
+</section>
+
+
+<!-- ══ TRANSPORT ══ -->
+<section class="sec reveal">
+  <span class="sec-lbl">How to get there</span>
+  <h2 class="sec-title up" style="font-size:clamp(30px,5.5vw,66px);">Transport</h2>
+  <p class="body-p" style="margin-bottom:34px;">We have organized buses from the center of Florence to the villa so you can enjoy the celebration without worries.</p>
+  <span class="sec-lbl">Bus Departure</span>
+  <p class="tp-place">Piazza della Signoria</p>
+  <p class="tp-time">16:00h</p>
+  <span class="sec-lbl">Return to Florence</span>
+  <p class="tp-time">02:00h</p>
+  <p class="tp-note"><em>Please indicate in your RSVP if you need transport</em></p>
+</section>
+
+
+<!-- ══ RSVP ══ -->
+<section class="sec rsvp-sec reveal">
+  <div class="rsvp-badge">ⓘ This form is fully customizable to your needs</div>
+  <h2 class="sec-title" style="font-size:clamp(26px,4.5vw,54px);">Confirm your attendance</h2>
+  <div class="rsvp-card">
+    <form onsubmit="submitRsvp(event)">
+      <div class="f-grp"><label class="f-lbl">Full Name *</label><input class="f-input" type="text" placeholder="Your name"></div>
+      <div class="f-grp"><label class="f-lbl">Email (Optional)</label><input class="f-input" type="email" placeholder="your@email.com"></div>
+      <div class="f-grp">
+        <label class="f-lbl">Will you attend? *</label>
+        <div class="attend-row">
+          <button type="button" class="attend-btn" onclick="pickAttend(this)">Yes, I'll be there!</button>
+          <button type="button" class="attend-btn" onclick="pickAttend(this)">No, I can't make it</button>
+        </div>
+      </div>
+      <div class="f-grp"><label class="f-lbl">Message for the couple (Optional)</label><textarea class="f-ta" placeholder="Write us a few words..."></textarea></div>
+      <button class="confirm-btn" type="submit">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Confirm
+      </button>
+      <p id="rsvpOk" style="display:none;text-align:center;color:#5c1a1a;font-style:italic;margin-top:16px;font-size:16px;">Thank you! We can't wait to celebrate with you. ✦</p>
+    </form>
+  </div>
+</section>
+
+
+<!-- ══ THANK YOU ══ -->
+<div class="ty-outer">
+  <div class="ty-card" id="tyCard">
+    <svg id="tyBorder" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;" viewBox="0 0 480 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="tyBorderPath" fill="none" stroke="#5c1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2 class="ty-title">Thank You</h2>
+    <p class="ty-body">For joining us on this special day. Your<br>presence is the best gift we could receive.</p>
+    <p class="ty-names">Sam &amp; Sofia</p>
+  </div>
+</div>
+
+<!-- Music player button -->
+<div class="music-label" id="musicLabel">Wedding Music</div>
+<button id="soundBtn" aria-label="Toggle music" title="Play music">
+  <!-- Speaker ON icon -->
+  <svg id="iconOn" viewBox="0 0 24 24" style="display:block"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+  <!-- Speaker OFF icon -->
+  <svg id="iconOff" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+</button>
+
+
+<script>
+/* ── CANVAS CURTAIN ── */
+const cvs=document.getElementById('animCanvas'),ctx=cvs.getContext('2d');
+let W,H;
+function resize(){W=cvs.width=window.innerWidth;H=cvs.height=window.innerHeight;}
+resize();
+window.addEventListener('resize',()=>{resize();if(!animDone)drawCurtain(animProg);});
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function lerp(a,b,t){return a+(b-a)*t;}
+
+const folds=[
+  [[.498,.498,.498,.498],[.030,.028,.030,.032],.52],
+  [[.498,.498,.498,.498],[.058,.055,.058,.060],.54],
+  [[.498,.498,.498,.498],[.088,.083,.088,.090],.55],
+  [[.498,.498,.498,.498],[.118,.112,.118,.120],.50],
+  [[.498,.498,.498,.498],[.148,.140,.148,.152],.44],
+  [[.498,.498,.498,.498],[.172,.160,.168,.175],.36],
+  [[.498,.498,.498,.498],[.192,.168,.175,.195],.26],
+  [[.498,.498,.498,.498],[.208,.168,.172,.210],.16]
+];
+
+function lPath(t){
+  const p=new Path2D();
+  const tx=(x)=>lerp(.498,x,t)*W;
+  p.moveTo(0,0);p.lineTo(tx(.270),0);
+  p.bezierCurveTo(tx(.185),.22*H,tx(.165),.42*H,tx(.165),.52*H);
+  p.bezierCurveTo(tx(.165),.62*H,tx(.185),.80*H,tx(.210),H);
+  p.lineTo(0,H);p.closePath();return p;
+}
+function rPath(t){
+  const p=new Path2D();
+  const tx=(x)=>lerp(.498,x,t)*W;
+  p.moveTo(W,0);p.lineTo(tx(.730),0);
+  p.bezierCurveTo(tx(.815),.22*H,tx(.835),.42*H,tx(.835),.52*H);
+  p.bezierCurveTo(tx(.835),.62*H,tx(.815),.80*H,tx(.790),H);
+  p.lineTo(W,H);p.closePath();return p;
+}
+function drawHalf(path,side,t){
+  const x0=side==='left'?0:W,x1=side==='left'?W:0;
+  const g=ctx.createLinearGradient(x0,0,x1,0);
+  g.addColorStop(0,'#1a0000');g.addColorStop(.06,'#4e0000');g.addColorStop(.14,'#780606');
+  g.addColorStop(.22,'#580000');g.addColorStop(.30,'#881010');g.addColorStop(.40,'#6c0000');
+  g.addColorStop(.50,'#961212');g.addColorStop(.60,'#6e0000');g.addColorStop(.72,'#9e1414');
+  g.addColorStop(.82,'#660000');g.addColorStop(.92,'#881010');g.addColorStop(1,'#200000');
+  ctx.save();ctx.clip(path);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const gs=ctx.createLinearGradient(0,0,0,H);
+  gs.addColorStop(0,'rgba(255,130,130,.12)');gs.addColorStop(.32,'rgba(255,50,50,.03)');
+  gs.addColorStop(.68,'rgba(0,0,0,0)');gs.addColorStop(1,'rgba(0,0,0,.26)');
+  ctx.fillStyle=gs;ctx.fillRect(0,0,W,H);
+  folds.forEach(([closed,open,a])=>{
+    const bx=(j)=>{const cx=lerp(closed[j],open[j],t)*W;return side==='left'?cx:W-cx;};
+    ctx.beginPath();ctx.moveTo(bx(0),0);ctx.bezierCurveTo(bx(1),H*.33,bx(2),H*.66,bx(3),H);
+    ctx.strokeStyle=`rgba(255,215,215,${a*.9})`;ctx.lineWidth=1.3;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(bx(0)+(side==='left'?1.5:-1.5),0);
+    ctx.bezierCurveTo(bx(1)+(side==='left'?1.5:-1.5),H*.33,bx(2)+(side==='left'?1.5:-1.5),H*.66,bx(3)+(side==='left'?1.5:-1.5),H);
+    ctx.strokeStyle=`rgba(255,248,248,${a*.14})`;ctx.lineWidth=3.8;ctx.stroke();
+  });
+  ctx.restore();
+}
+function drawPelmet(){
+  const pH=Math.min(H*.11,72);
+  const g=ctx.createLinearGradient(0,0,0,pH);
+  g.addColorStop(0,'#350000');g.addColorStop(.5,'#620000');g.addColorStop(1,'#420000');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,pH);
+  const gg=ctx.createLinearGradient(0,0,W,0);
+  gg.addColorStop(0,'rgba(150,110,35,0)');gg.addColorStop(.1,'rgba(205,165,65,.9)');
+  gg.addColorStop(.5,'rgba(235,190,82,1)');gg.addColorStop(.9,'rgba(205,165,65,.9)');gg.addColorStop(1,'rgba(150,110,35,0)');
+  ctx.fillStyle=gg;ctx.fillRect(0,pH-3,W,3);ctx.fillRect(0,pH-8,W,1.5);
+  const n=Math.ceil(W/42),sw=W/n;
+  ctx.beginPath();ctx.moveTo(0,pH);
+  for(let i=0;i<n;i++)ctx.quadraticCurveTo((i+.5)*sw,pH+sw*.5,(i+1)*sw,pH);
+  ctx.lineTo(W,0);ctx.lineTo(0,0);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();ctx.moveTo(0,pH);
+  for(let i=0;i<n;i++)ctx.quadraticCurveTo((i+.5)*sw,pH+sw*.5,(i+1)*sw,pH);
+  ctx.strokeStyle='rgba(205,170,60,.6)';ctx.lineWidth=1.2;ctx.stroke();
+  const tc=Math.ceil(W/50),ts=W/tc;
+  for(let i=0;i<tc;i++){
+    const tx=(i+.5)*ts,th=10+Math.sin(i*1.9)*4;
+    const gt=ctx.createLinearGradient(tx,pH,tx,pH+th);
+    gt.addColorStop(0,'rgba(195,155,50,.9)');gt.addColorStop(1,'rgba(130,90,20,.3)');
+    ctx.fillStyle=gt;ctx.fillRect(tx-1.5,pH,3,th);
+    ctx.beginPath();ctx.arc(tx,pH+th,2.2,0,Math.PI*2);ctx.fillStyle='rgba(220,180,60,.8)';ctx.fill();
+  }
+}
+function drawCurtain(t){
+  ctx.clearRect(0,0,W,H);
+  const lp=lPath(t),rp=rPath(t);
+  drawHalf(lp,'left',t);drawHalf(rp,'right',t);
+  if(t<.55){
+    const sw=lerp(50,0,t/.55);
+    const gs=ctx.createLinearGradient(W/2-sw,0,W/2+sw,0);
+    gs.addColorStop(0,'rgba(0,0,0,0)');gs.addColorStop(.44,'rgba(0,0,0,.42)');
+    gs.addColorStop(.56,'rgba(0,0,0,.56)');gs.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=gs;ctx.fillRect(W/2-sw,0,sw*2,H);
+  }
+  drawPelmet();
+}
+drawCurtain(0);
+
+let animProg=0,animDone=false;
+setTimeout(()=>{
+  const t0=performance.now();
+  function frame(now){
+    const raw=Math.min((now-t0)/2600,1);
+    animProg=ease(raw);
+    drawCurtain(animProg);
+    if(raw<1){requestAnimationFrame(frame);}
+    else{
+      animDone=true;
+      setTimeout(()=>{
+        cvs.classList.add('fade-out');
+        document.getElementById('hLeft').classList.add('show');
+        document.getElementById('hRight').classList.add('show');
+        document.getElementById('heroContent').classList.add('show');
+        document.getElementById('scrollCue').classList.add('show');
+        setTimeout(()=>{cvs.style.display='none';},750);
+      },200);
+    }
+  }
+  requestAnimationFrame(frame);
+},800);
+
+/* ── WAVY BORDER ── */
+function wavyPath(x,y,w,h,amp,n){
+  let d='';const sx=w/n,sy=h/n;
+  d+=`M ${x},${y} `;
+  for(let i=0;i<n;i++) d+=`Q ${x+(i+.5)*sx},${y-amp} ${x+(i+1)*sx},${y} `;
+  for(let i=0;i<n;i++) d+=`Q ${x+w+amp},${y+(i+.5)*sy} ${x+w},${y+(i+1)*sy} `;
+  for(let i=0;i<n;i++) d+=`Q ${x+w-(i+.5)*sx},${y+h+amp} ${x+w-(i+1)*sx},${y+h} `;
+  for(let i=0;i<n;i++) d+=`Q ${x-amp},${y+h-(i+.5)*sy} ${x},${y+h-(i+1)*sy} `;
+  return d+'Z';
+}
+function buildBorders(){
+  const mb=document.getElementById('menuBorder');
+  const mc=mb.closest('.menu-sec').querySelector('div > div');
+  const pw=mc.offsetWidth||380,ph=mc.offsetHeight||560;
+  mb.setAttribute('viewBox',`0 0 ${pw} ${ph}`);
+  mb.querySelector('#menuBorderPath').setAttribute('d',wavyPath(8,8,pw-16,ph-16,10,14));
+  const tb=document.getElementById('tyBorder');
+  const tc=document.getElementById('tyCard');
+  const tw=tc.offsetWidth||480,th=tc.offsetHeight||280;
+  tb.setAttribute('viewBox',`0 0 ${tw} ${th}`);
+  tb.querySelector('#tyBorderPath').setAttribute('d',wavyPath(10,10,tw-20,th-20,9,12));
+}
+window.addEventListener('load',()=>{buildBorders();initScratch();});
+window.addEventListener('resize',()=>setTimeout(buildBorders,100));
+
+/* ── SCRATCH ── */
+function initScratch(){
+  document.querySelectorAll('.scratch-wrap').forEach(wrap=>{
+    const sc=wrap.querySelector('.scratch-cvs'),cx=sc.getContext('2d');
+    const sz=wrap.offsetWidth;
+    sc.width=sc.height=sz*devicePixelRatio;sc.style.width=sc.style.height=sz+'px';
+    cx.scale(devicePixelRatio,devicePixelRatio);
+    cx.beginPath();cx.arc(sz/2,sz/2,sz/2,0,Math.PI*2);cx.fillStyle='#ddd5c5';cx.fill();
+    for(let i=0;i<600;i++){cx.fillStyle=`rgba(170,150,125,${Math.random()*.32})`;cx.fillRect(Math.random()*sz,Math.random()*sz,1.5,1.5);}
+    cx.fillStyle='rgba(100,60,40,0.42)';cx.font=`${sz*.12}px Cinzel,serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('✦',sz/2,sz/2);
+    let drawing=false;
+    function scratch(x,y){
+      cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(x,y,sz*.15,0,Math.PI*2);cx.fill();
+      const d=cx.getImageData(0,0,sc.width,sc.height).data;
+      let c=0;for(let i=3;i<d.length;i+=4)if(d[i]===0)c++;
+      if(c/(d.length/4)>.55)cx.clearRect(-10,-10,sz+20,sz+20);
+    }
+    sc.addEventListener('mousedown',e=>{drawing=true;const r=sc.getBoundingClientRect();scratch(e.clientX-r.left,e.clientY-r.top);});
+    sc.addEventListener('mousemove',e=>{if(!drawing)return;const r=sc.getBoundingClientRect();scratch(e.clientX-r.left,e.clientY-r.top);});
+    sc.addEventListener('mouseup',()=>drawing=false);sc.addEventListener('mouseleave',()=>drawing=false);
+    sc.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;const r=sc.getBoundingClientRect(),t=e.touches[0];scratch(t.clientX-r.left,t.clientY-r.top);},{passive:false});
+    sc.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const r=sc.getBoundingClientRect(),t=e.touches[0];scratch(t.clientX-r.left,t.clientY-r.top);},{passive:false});
+    sc.addEventListener('touchend',()=>drawing=false);
+  });
+}
+
+/* ── COUNTDOWN ── */
+(function(){
+  const target=new Date('2027-09-10T12:00:00');
+  function tick(){
+    const d=target-new Date(),p=n=>String(Math.max(0,Math.floor(n))).padStart(2,'0');
+    if(d<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');return;}
+    document.getElementById('cd-d').textContent=p(d/86400000);
+    document.getElementById('cd-h').textContent=p(d%86400000/3600000);
+    document.getElementById('cd-m').textContent=p(d%3600000/60000);
+    document.getElementById('cd-s').textContent=p(d%60000/1000);
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* ── REVEAL ── */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ── RSVP ── */
+function pickAttend(btn){btn.closest('.attend-row').querySelectorAll('.attend-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+function submitRsvp(e){e.preventDefault();document.getElementById('rsvpOk').style.display='block';e.target.querySelector('.confirm-btn').disabled=true;}
+
+/* ══════════════════════════════════════════════
+   ROMANTIC WEDDING MUSIC — Web Audio API
+   Gentle waltz in C major: arpeggiated piano
+   chords + soft string pad + subtle bass
+══════════════════════════════════════════════ */
+let audioCtx = null, musicPlaying = false;
+let masterGain, reverbNode, scheduledNodes = [];
+
+/* ── Reverb (impulse response via noise) ── */
+function buildReverb(ctx) {
+  const len = ctx.sampleRate * 3.2;
+  const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < len; i++)
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+  }
+  const conv = ctx.createConvolver();
+  conv.buffer = buf;
+  return conv;
+}
+
+/* ── Safe scheduling helpers ── */
+// Clamp time to at least 5ms in the future to avoid past-time errors
+function st(t) {
+  return Math.max(t, audioCtx.currentTime + 0.005);
+}
+// Clamp volume to a tiny positive value so exponentialRamp never hits 0
+function sv(v) {
+  const n = Number(v);
+  return isFinite(n) && n > 0 ? n : 0.00001;
+}
+
+/* ── Soft piano tone (sine + harmonics + quick decay) ── */
+function playNote(freq, startTime, duration, vol, type='sine') {
+  if (!audioCtx || !musicPlaying) return;
+  if (!isFinite(freq) || !isFinite(startTime) || !isFinite(duration) || !isFinite(vol)) return;
+
+  const t0  = st(startTime);
+  const v   = sv(vol);
+  const dur = Math.max(duration, 0.05);
+
+  const osc  = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const gain2= audioCtx.createGain();
+
+  osc.type  = type;
+  osc2.type = 'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  osc2.frequency.setValueAtTime(freq * 2, t0);
+
+  gain.gain.setValueAtTime(0.00001, t0);
+  gain.gain.linearRampToValueAtTime(v, t0 + 0.012);
+  gain.gain.exponentialRampToValueAtTime(sv(v * 0.55), t0 + 0.18);
+  gain.gain.exponentialRampToValueAtTime(sv(v * 0.18), t0 + dur * 0.6);
+  gain.gain.exponentialRampToValueAtTime(0.00001,       t0 + dur);
+
+  gain2.gain.setValueAtTime(0.00001, t0);
+  gain2.gain.linearRampToValueAtTime(sv(v * 0.12), t0 + 0.015);
+  gain2.gain.exponentialRampToValueAtTime(0.00001, t0 + dur * 0.4);
+
+  osc.connect(gain);   gain.connect(reverbNode);
+  osc2.connect(gain2); gain2.connect(reverbNode);
+
+  osc.start(t0);  osc.stop(t0 + dur + 0.05);
+  osc2.start(t0); osc2.stop(t0 + dur + 0.05);
+
+  scheduledNodes.push(osc, osc2, gain, gain2);
+}
+
+/* ── Soft string pad (slow attack/release) ── */
+function playPad(freq, startTime, duration, vol) {
+  if (!audioCtx || !musicPlaying) return;
+  if (!isFinite(freq) || !isFinite(startTime) || !isFinite(duration) || !isFinite(vol)) return;
+
+  const t0  = st(startTime);
+  const v   = sv(vol);
+  const dur = Math.max(duration, 1.0);
+
+  const osc  = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type  = 'triangle';
+  osc2.type = 'sawtooth';
+  osc.frequency.setValueAtTime(freq, t0);
+  osc2.frequency.setValueAtTime(freq * 1.005, t0);
+
+  gain.gain.setValueAtTime(0.00001, t0);
+  gain.gain.linearRampToValueAtTime(v, t0 + 0.6);
+  gain.gain.setValueAtTime(v, t0 + dur - 0.5);
+  gain.gain.linearRampToValueAtTime(0.00001, t0 + dur);
+
+  osc.connect(gain); osc2.connect(gain);
+  gain.connect(reverbNode);
+  osc.start(t0);  osc.stop(t0 + dur + 0.1);
+  osc2.start(t0); osc2.stop(t0 + dur + 0.1);
+  scheduledNodes.push(osc, osc2, gain);
+}
+
+/* ── Bass note ── */
+function playBass(freq, startTime, duration, vol) {
+  if (!audioCtx || !musicPlaying) return;
+  if (!isFinite(freq) || !isFinite(startTime) || !isFinite(duration) || !isFinite(vol)) return;
+
+  const t0  = st(startTime);
+  const v   = sv(vol);
+  const dur = Math.max(duration, 0.1);
+
+  const osc  = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  gain.gain.setValueAtTime(0.00001, t0);
+  gain.gain.linearRampToValueAtTime(v, t0 + 0.04);
+  gain.gain.exponentialRampToValueAtTime(sv(v * 0.6), t0 + 0.5);
+  gain.gain.exponentialRampToValueAtTime(0.00001, t0 + dur);
+  osc.connect(gain); gain.connect(masterGain);
+  osc.start(t0); osc.stop(t0 + dur + 0.05);
+  scheduledNodes.push(osc, gain);
+}
+
+/* ── Note frequencies (C4 = 261.63) ── */
+const N = {
+  C3:130.81, G3:196.00, A3:220.00, B3:246.94,
+  C4:261.63, D4:293.66, E4:329.63, F4:349.23,
+  G4:392.00, A4:440.00, B4:493.88,
+  C5:523.25, D5:587.33, E5:659.25, F5:698.46,
+  G5:783.99, A5:880.00,
+  C2:65.41,  G2:98.00,  F2:87.31,  A2:110.00
+};
+
+/*
+  Waltz-time chord progression (3/4):
+  | C maj  | G maj  | A min  | F maj  |  (× repeat)
+  Each bar = 1.8s  (♩= ~100 bpm waltz feel)
+  Beat 1 = bass + chord pad
+  Beats 1,2,3 = arpeggiated piano melody
+*/
+const BAR = 1.80;      // seconds per bar
+const BEAT= BAR / 3;   // 0.60s per beat
+
+// Chord tones for arpeggiation (piano, top voice)
+const chords = [
+  // [ [bass], [pad low, mid, high], [arp notes beat1,2,3 high melody] ]
+  { bass: N.C2,  pad:[N.C3,N.E4,N.G4],  arp:[N.C5,N.E5,N.G5],  mel:[N.G5,N.E5,N.C5] },
+  { bass: N.G2,  pad:[N.G3,N.B4,N.D5],  arp:[N.G4,N.B4,N.D5],  mel:[N.D5,N.B4,N.G4] },
+  { bass: N.A2,  pad:[N.A3,N.C5,N.E5],  arp:[N.A4,N.C5,N.E5],  mel:[N.E5,N.C5,N.A4] },
+  { bass: N.F2,  pad:[N.F3,N.A4,N.C5],  arp:[N.F4,N.A4,N.C5],  mel:[N.C5,N.A4,N.F4] },
+];
+
+// Flowing melody over 8 bars
+const melodySeq = [
+  N.G5,N.E5,N.C5, N.D5,N.B4,N.G4,
+  N.A5,N.E5,N.C5, N.A4,N.C5,N.E5,
+  N.G5,N.F5,N.E5, N.D5,N.C5,N.B4,
+  N.C5,N.E5,N.G5, N.A5,N.G5,N.E5,
+];
+
+let loopTimeout = null;
+let loopStart = 0;
+
+function scheduleLoop(startTime) {
+  if (!musicPlaying) return;
+  const BARS = 8;
+  loopStart = startTime;
+
+  for (let bar = 0; bar < BARS; bar++) {
+    const ch = chords[bar % 4];
+    const t  = startTime + bar * BAR;
+
+    /* Bass on beat 1 */
+    playBass(ch.bass, t, BAR * 0.9, 0.22);
+
+    /* Pad: whole bar */
+    playPad(ch.pad[0], t, BAR, 0.030);
+    playPad(ch.pad[1], t, BAR, 0.025);
+    playPad(ch.pad[2], t, BAR, 0.022);
+
+    /* Arpeggiated piano: beat 1 root, beat 2 mid, beat 3 high */
+    playNote(ch.arp[0], t,           BEAT * 1.1, 0.10);
+    playNote(ch.arp[1], t + BEAT,     BEAT * 1.1, 0.09);
+    playNote(ch.arp[2], t + BEAT * 2, BEAT * 1.1, 0.09);
+
+    /* Melody (top voice, slightly louder, flute-like) */
+    const mi = (bar * 3) % melodySeq.length;
+    for (let b = 0; b < 3; b++) {
+      const mNote = melodySeq[(mi + b) % melodySeq.length];
+      playNote(mNote, t + b * BEAT, BEAT * 1.3, 0.055, 'triangle');
+    }
+  }
+
+  /* Schedule next loop */
+  loopTimeout = setTimeout(() => scheduleLoop(startTime + BARS * BAR), (BARS * BAR - 0.2) * 1000);
+}
+
+function startMusic() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  /* Master chain: gain → highshelf warmth → reverb → destination */
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.00001;
+
+  /* Warm EQ — slight high-shelf roll-off */
+  const eq = audioCtx.createBiquadFilter();
+  eq.type = 'highshelf'; eq.frequency.value = 4000; eq.gain.value = -6;
+
+  reverbNode = buildReverb(audioCtx);
+  const reverbGain = audioCtx.createGain();
+  reverbGain.gain.value = 0.38;
+  const dryGain = audioCtx.createGain();
+  dryGain.gain.value = 0.72;
+
+  reverbNode.connect(reverbGain); reverbGain.connect(eq);
+  masterGain.connect(dryGain);   dryGain.connect(eq);
+  eq.connect(audioCtx.destination);
+
+  /* Fade in master over 2s */
+  masterGain.gain.setValueAtTime(0.00001, audioCtx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(1.0, audioCtx.currentTime + 2.0);
+
+  musicPlaying = true;
+  scheduleLoop(audioCtx.currentTime + 0.1);
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  if (loopTimeout) { clearTimeout(loopTimeout); loopTimeout = null; }
+  if (masterGain && audioCtx) {
+    const now = audioCtx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(0.5, now);   // safe known value, never NaN
+    masterGain.gain.linearRampToValueAtTime(0.00001, now + 1.2);
+  }
+  setTimeout(() => {
+    scheduledNodes.forEach(n => { try { n.disconnect(); } catch(e){} });
+    scheduledNodes = [];
+  }, 1400);
+}
+
+/* Sound button toggle */
+const btn = document.getElementById('soundBtn');
+const iconOn  = document.getElementById('iconOn');
+const iconOff = document.getElementById('iconOff');
+const musicLabel = document.getElementById('musicLabel');
+let soundOn = false;
+
+btn.addEventListener('click', function() {
+  soundOn = !soundOn;
+  if (soundOn) {
+    startMusic();
+    iconOn.style.display  = 'block';
+    iconOff.style.display = 'none';
+    btn.style.background  = 'rgba(139,32,32,.95)';
+    btn.classList.add('playing');
+    musicLabel.classList.add('show');
+    btn.title = 'Pause music';
+  } else {
+    stopMusic();
+    iconOn.style.display  = 'none';
+    iconOff.style.display = 'block';
+    btn.style.background  = 'rgba(92,26,26,.8)';
+    btn.classList.remove('playing');
+    musicLabel.classList.remove('show');
+    btn.title = 'Play music';
+  }
+});
+
+/* Auto-start music after curtain opens (requires user interaction first — 
+   we trigger on first scroll/touch as a workaround for autoplay policy) */
+let autoStarted = false;
+function tryAutoStart() {
+  if (autoStarted || soundOn) return;
+  autoStarted = true;
+  soundOn = true;
+  startMusic();
+  iconOn.style.display  = 'block';
+  iconOff.style.display = 'none';
+  btn.style.background  = 'rgba(139,32,32,.95)';
+  btn.classList.add('playing');
+  musicLabel.classList.add('show');
+  btn.title = 'Pause music';
+  document.removeEventListener('scroll', tryAutoStart);
+  document.removeEventListener('touchstart', tryAutoStart);
+  document.removeEventListener('click', tryAutoStart);
+}
+/* Attach auto-start to first user interaction (respects browser autoplay policy) */
+setTimeout(() => {
+  document.addEventListener('scroll',     tryAutoStart, { once: true, passive: true });
+  document.addEventListener('touchstart', tryAutoStart, { once: true, passive: true });
+  document.addEventListener('click',      tryAutoStart, { once: true });
+}, 3500); /* Wait for curtain to finish */
+</script>
+</body>
+</html>
